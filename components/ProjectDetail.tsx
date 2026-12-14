@@ -105,27 +105,42 @@ export function ProjectDetail({ project }: { project: Project }) {
         <TextSection title="The process" paragraphs={project.process ?? SOON} />
         <div className="px-5 pt-[70px] md:px-8">
           <Reveal className="mx-auto w-full max-w-[1200px]">
-            <Placeholder
-              label={`${project.name} · process`}
-              className="aspect-[1200/550] min-h-[200px] rounded-[24px] bg-[#efefef]"
-            />
+            {project.processImage ? (
+              <div className="relative aspect-[1200/550] overflow-hidden rounded-[24px] bg-[#efefef]">
+                <Image
+                  src={project.processImage}
+                  alt={`${project.name} design process`}
+                  fill
+                  sizes="(min-width: 1264px) 1200px, 100vw"
+                  quality={85}
+                  className="object-cover"
+                />
+              </div>
+            ) : (
+              <Placeholder
+                label={`${project.name} · process`}
+                className="aspect-[1200/550] min-h-[200px] rounded-[24px] bg-[#efefef]"
+              />
+            )}
           </Reveal>
         </div>
 
-        <TextSection title="The outcome" paragraphs={project.outcome ?? SOON}>
-          {project.url ? (
-            <p>
-              {project.urlLabel ?? "Live site"}:{" "}
+        <TextSection
+          title="The outcome"
+          paragraphs={project.outcome ?? (project.links ? [] : SOON)}
+        >
+          {project.links?.map((link) => (
+            <p key={link.href}>
               <a
-                href={project.url}
+                href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#0099ff] underline underline-offset-2"
               >
-                {project.url.replace(/^https?:\/\//, "")}
+                {link.label}
               </a>
             </p>
-          ) : null}
+          ))}
         </TextSection>
         <div className="flex flex-col gap-4 px-5 pt-[70px] md:px-8">
           {[1, 2, 3].map((n) => (

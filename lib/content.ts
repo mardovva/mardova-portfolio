@@ -26,12 +26,12 @@ export type Project = {
   headline: string;
   role: string;
   timeline: string;
-  /** Optional link, shown at the end of "The outcome". */
-  url?: string;
-  /** Label before the link. Defaults to "Live site". */
-  urlLabel?: string;
+  /** Optional links shown at the end of "The outcome", as clickable text (never the raw address). */
+  links?: { label: string; href: string }[];
   challenge?: string[];
   process?: string[];
+  /** Optional picture under "The process" (file in public/images/projects). Without it a grey placeholder shows. */
+  processImage?: string;
   outcome?: string[];
 };
 
@@ -46,7 +46,7 @@ export const projects: Project[] = [
       "An AI-based platform where citizens report wildlife affected by wildfires and the right officers receive the report.",
     role: "Full-Stack Developer",
     timeline: "2026",
-    url: "https://satwarta.vercel.app",
+    links: [{ label: "Live site", href: "https://satwarta.vercel.app" }],
     challenge: [
       "Citizens who find wildlife affected by wildfires need a simple way to report it, and the responsible officers need to receive that report in their own region.",
     ],
@@ -65,7 +65,7 @@ export const projects: Project[] = [
     headline: "An AI-based solar energy feasibility platform: draw land or a rooftop on a map and get an estimate.",
     role: "Full-Stack Developer",
     timeline: "2026",
-    url: "https://sunlitmap.vercel.app",
+    links: [{ label: "Live site", href: "https://sunlitmap.vercel.app" }],
     challenge: ["Let users judge solar energy feasibility straight from a map, without calculating it by hand."],
     process: [
       "Built a platform where users draw land or rooftops on a map and get panel capacity, monthly production, investment, payback and CO2 impact estimates, with PDF report export.",
@@ -79,12 +79,14 @@ export const projects: Project[] = [
   },
   {
     slug: "eyevoice",
+    processImage: "/images/projects/eyevoice-process.jpg",
     name: "EyeVoice",
     description: "Eye-gaze and blink communication prototype, led by a team of five.",
     headline:
       "A web prototype that lets people with severe motor impairments communicate by gaze and blink using an ordinary webcam.",
     role: "Team Lead (5 members)",
     timeline: "2026",
+    links: [{ label: "Watch the EyeVoice video on YouTube", href: "https://youtu.be/czr_jW7Db4I" }],
     challenge: [
       "Let people with severe motor impairments communicate with an ordinary webcam, with all camera processing in the browser and no image leaving the device.",
     ],
@@ -97,14 +99,17 @@ export const projects: Project[] = [
   },
   {
     slug: "w-mil",
+    processImage: "/images/projects/w-mil-process.jpg",
     name: "W MIL!",
     description: "Figma prototype that flags hate speech and misinformation before a message is sent.",
     headline:
       "An interactive Figma prototype of a keyboard widget and learning app that flags hate speech and misinformation before a message is sent.",
     role: "Project Manager",
     timeline: "2026",
-    url: "https://bit.ly/WMIL",
-    urlLabel: "Project link",
+    links: [
+      { label: "Project link", href: "https://bit.ly/WMIL" },
+      { label: "Watch the W MIL! video on YouTube", href: "https://youtu.be/LknzLipFJk4" },
+    ],
     challenge: ["Flag hate speech and misinformation before a message is sent."],
     process: [
       "Led a 3-member team in designing an interactive Figma prototype of a keyboard widget and learning app for the UNESCO Global Youth Hackathon 2026.",
@@ -116,6 +121,7 @@ export const projects: Project[] = [
   },
   {
     slug: "skinning",
+    processImage: "/images/projects/skinning-process.jpg",
     name: "Skinning",
     description: "Gamified dermatology health app, designed as a Figma concept.",
     headline: "A gamified mobile app concept for dermatology patients, designed in Figma.",
