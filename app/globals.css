@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-tight: "Inter Tight Variable", "Inter Tight", "Inter Variable", system-ui, sans-serif;
+  --color-ink: #0e0e0e;
+  --color-body: #1e1e1e;
+  --color-muted: #6d6d6d;
+  --color-stone: #c9c8c8;
+  --color-placeholder: #e5e4df;
+
+  /* Framer "Desktop" breakpoint of the reference. */
+  --breakpoint-desk: 75rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+/* Nav links: hovering one dims its siblings, like the reference. */
+.nav-links a {
+  transition: color 0.25s ease;
+}
+.nav-links:hover a {
+  color: var(--color-muted);
+}
+.nav-links a:hover {
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

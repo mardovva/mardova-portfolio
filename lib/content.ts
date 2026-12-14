@@ -1,0 +1,304 @@
+export const site = {
+  name: "Mardova",
+  email: "mardovacs@gmail.com",
+  whatsappDisplay: "+62 813 2366 0796",
+  whatsappHref: "https://wa.me/6281323660796",
+  emailHref: "mailto:mardovacs@gmail.com",
+  linkedinHref: "https://www.linkedin.com/in/mardova",
+  timezone: "GMT +7",
+  mapsHref: "https://www.google.com/maps/search/?api=1&query=Bandung%2040616",
+};
+
+export const hero = {
+  title: "Full-Stack Developer",
+  paragraphs: [
+    "Computer Science @ Universitas Padjadjaran",
+    "Technology changed my life for the better.\nNow, I’m here to pass that on and make things easier for you, too <3",
+  ],
+};
+
+export type Project = {
+  slug: string;
+  name: string;
+  /** Short text shown on the hover overlay of the card. */
+  description: string;
+  /** One-liner shown at the top of the detail page. */
+  headline: string;
+  role: string;
+  timeline: string;
+  /** Optional link, shown at the end of "The outcome". */
+  url?: string;
+  /** Label before the link. Defaults to "Live site". */
+  urlLabel?: string;
+  challenge?: string[];
+  process?: string[];
+  outcome?: string[];
+};
+
+// Selected projects. Each one gets a card on the home page and a detail page at /<slug>.
+// Texts come from Resume.pdf. Anything left out shows "Coming soon." on the detail page.
+export const projects: Project[] = [
+  {
+    slug: "satwarta",
+    name: "Satwarta",
+    description: "AI-based wildlife identification and rescue platform for animals affected by wildfires.",
+    headline:
+      "An AI-based platform where citizens report wildlife affected by wildfires and the right officers receive the report.",
+    role: "Full-Stack Developer",
+    timeline: "2026",
+    url: "https://satwarta.vercel.app",
+    challenge: [
+      "Citizens who find wildlife affected by wildfires need a simple way to report it, and the responsible officers need to receive that report in their own region.",
+    ],
+    process: [
+      "Built a platform where citizens report wildlife affected by wildfires, with Gemini-assisted animal detection on submitted photos, live statistics, MapLibre GL mapping with NASA FIRMS hotspot data, and region-based routing of reports to the responsible officers.",
+      "Developed a Gemini chat assistant that gives citizens first-aid guidance for injured wildlife, and a donation system that links reports to pledges.",
+      "Secured the backend on Supabase PostgreSQL (PostGIS) with row-level security, server-only API route handlers, rate limiting and Cloudflare Turnstile bot protection; deployed on Vercel.",
+      "Technologies: Next.js, React, TypeScript, Tailwind CSS, MapLibre GL, Supabase, PostGIS, Gemini API, Cloudflare Turnstile, Vercel.",
+    ],
+    outcome: ["Deployed on Vercel and live online."],
+  },
+  {
+    slug: "sunlitmap",
+    name: "SunlitMap",
+    description: "AI-based solar energy feasibility platform with map drawing and PDF reports.",
+    headline: "An AI-based solar energy feasibility platform: draw land or a rooftop on a map and get an estimate.",
+    role: "Full-Stack Developer",
+    timeline: "2026",
+    url: "https://sunlitmap.vercel.app",
+    challenge: ["Let users judge solar energy feasibility straight from a map, without calculating it by hand."],
+    process: [
+      "Built a platform where users draw land or rooftops on a map and get panel capacity, monthly production, investment, payback and CO2 impact estimates, with PDF report export.",
+      "Integrated Google Gemini through server-side API routes for panel type and brand recommendations, and NASA POWER climate data cached on the server for 30 days.",
+      "Rebuilding the original Leaflet and vanilla JavaScript version as SunlitMap+ in Next.js and TypeScript, with Mapbox GL 3D terrain and buildings, Zustand state, Zod validation, Recharts and Vitest tests.",
+      "Technologies: Next.js, TypeScript, Mapbox GL, Leaflet.js, Gemini API, NASA POWER API, Zustand, Zod, Recharts, jsPDF, Vitest.",
+    ],
+    outcome: [
+      "Presented SunlitMap as a smart energy transition solution at the International Undergraduate Essay Competition UNLIMITED 2026 (BEM FT Universitas Diponegoro), and won Best Innovation and Best Presentation.",
+    ],
+  },
+  {
+    slug: "eyevoice",
+    name: "EyeVoice",
+    description: "Eye-gaze and blink communication prototype, led by a team of five.",
+    headline:
+      "A web prototype that lets people with severe motor impairments communicate by gaze and blink using an ordinary webcam.",
+    role: "Team Lead (5 members)",
+    timeline: "2026",
+    challenge: [
+      "Let people with severe motor impairments communicate with an ordinary webcam, with all camera processing in the browser and no image leaving the device.",
+    ],
+    process: [
+      "Led a 5-member team for Hackvidia Arkavidia 11.0 and drove the project end to end: idea, research, team organization, tech stack architecture, business plan, Lean Canvas, and the structure and components of the presentation video.",
+      "Implemented gaze-to-screen regression, One-Euro smoothing, calibration, blink detection and a head-movement guard on top of WebGazer and MediaPipe Face Mesh, with unit tests for the blink and gaze logic.",
+      "Designed a dwell-based two-level zone keyboard, quick phrases, word suggestions and a caregiver companion panel; produced the pitch visuals as 1920x1080 motion-graphic clips with Remotion.",
+      "Technologies: Next.js, React, TypeScript, Tailwind CSS, WebGazer, MediaPipe, Remotion.",
+    ],
+  },
+  {
+    slug: "w-mil",
+    name: "W MIL!",
+    description: "Figma prototype that flags hate speech and misinformation before a message is sent.",
+    headline:
+      "An interactive Figma prototype of a keyboard widget and learning app that flags hate speech and misinformation before a message is sent.",
+    role: "Project Manager",
+    timeline: "2026",
+    url: "https://bit.ly/WMIL",
+    urlLabel: "Project link",
+    challenge: ["Flag hate speech and misinformation before a message is sent."],
+    process: [
+      "Led a 3-member team in designing an interactive Figma prototype of a keyboard widget and learning app for the UNESCO Global Youth Hackathon 2026.",
+      "Specified the planned architecture: BERT-based hate speech detection in 104+ languages and Google Fact Check Tools.",
+    ],
+    outcome: [
+      "Surveyed 68 university students: 94.1% were willing to use the app. Submitted to the UNESCO Global Youth Hackathon 2026 under the theme “Play Your Path: Youth Designing the Future of Media and Information Literacy.”",
+    ],
+  },
+  {
+    slug: "skinning",
+    name: "Skinning",
+    description: "Gamified dermatology health app, designed as a Figma concept.",
+    headline: "A gamified mobile app concept for dermatology patients, designed in Figma.",
+    role: "UI/UX Designer",
+    timeline: "2025 – Present",
+    challenge: ["Support education, habit building and behavior change for dermatology patients."],
+    process: [
+      "Designed a Figma prototype of a gamified mobile app for education, habit building and behavior change for dermatology patients.",
+    ],
+  },
+];
+
+export const about = {
+  headline: "Building platforms with AI features, from idea to deployment.",
+  paragraph:
+    "Call me Mardova! I'm an Informatics Engineering student at Universitas Padjadjaran and a full-stack developer who builds web platforms with AI features, including Satwarta (Next.js, Supabase, Gemini API) and SunlitMap (Mapbox GL, Gemini API). I work in Python, Java, C++, JavaScript, TypeScript and PHP, on a foundation of data structures, operating systems, databases, linear algebra and numerical methods. I have led teams of 3 and 5 members at the UNESCO Global Youth Hackathon 2026 and Hackvidia Arkavidia 11.0, won awards in international and national competitions, and work remotely for two companies. Based in Bandung, West Java, and available for remote contract work.",
+};
+
+export type Row = {
+  period: string;
+  title: string;
+  place?: string;
+  description?: string;
+};
+
+export type Group = { label: string; rows: Row[] };
+
+export const groups: Group[] = [
+  {
+    label: "Experience",
+    rows: [
+      {
+        period: "2026 – Present",
+        title: "PT. Metaforma Consultans, Digitalization Initiative.",
+        place: "Remote, Bandung, Indonesia",
+        description:
+          "Build the company profile website for a multidisciplinary consulting firm with Next.js, React, TypeScript, Tailwind CSS and Motion animations, exported as a static site. Set up the custom domain and hosting on Cloudflare Pages and optimized the site for Google Search.",
+      },
+      {
+        period: "2025 – Present",
+        title: "PT Mardova Cipta Optima, Digitalization Initiative.",
+        place: "Remote, Bandung, Indonesia",
+        description: "Plan, post and manage content on the company's Instagram account since 2025.",
+      },
+    ],
+  },
+  {
+    label: "Education",
+    rows: [
+      {
+        period: "Aug 2025 – Present",
+        title: "Universitas Padjadjaran, Bachelor of Informatics Engineering.",
+        place: "Sumedang, Indonesia",
+        description:
+          "Coursework includes Algorithms and Programming, Data Structures, Operating Systems, Database Systems I & II, Linear Algebra, Numerical Methods, Discrete Mathematics, Web Programming, Object-Oriented Programming and Computer Organization and Architecture.",
+      },
+      {
+        period: "Jul 2022 – May 2025",
+        title: "Madrasah Aliyah Swasta Zakaria, Mathematics and Natural Science (MIPA).",
+        place: "Bandung, Indonesia",
+        description: "Graduated with a high score of 96.95/100.",
+      },
+    ],
+  },
+  {
+    label: "Awards & Achievements",
+    rows: [
+      {
+        period: "2026",
+        title: "Best Innovation and Best Presentation.",
+        place: "International Undergraduate Essay Competition UNLIMITED 2026",
+        description:
+          "Presented SunlitMap as a smart energy transition solution under the theme “The Industry 6.0 Nexus.” Organized by BEM FT Universitas Diponegoro.",
+      },
+      {
+        period: "2026",
+        title: "UNESCO Global Youth Hackathon 2026.",
+        place: "UNESCO Media and Information Literacy",
+        description:
+          "Submitted W MIL! under the theme “Play Your Path: Youth Designing the Future of Media and Information Literacy.”",
+      },
+      {
+        period: "2025 – 2026",
+        title: "4th Place and Most Insightful Essay.",
+        place: "International Essay Competition & English Camp, Student Exchange Abroad",
+        description: "Among 84 teams from Indonesia, Malaysia, Pakistan and Thailand.",
+      },
+      {
+        period: "2023",
+        title: "2nd Place, National Mathematics Essay Competition.",
+        place: "BEM Himatika “Identika”, Universitas Pendidikan Indonesia",
+      },
+    ],
+  },
+  {
+    label: "Leadership & Organizations",
+    rows: [
+      {
+        period: "2026 – Present",
+        title: "Energy Village SRE, Vice Head of Events Division.",
+        place: "Universitas Padjadjaran",
+        description:
+          "Plan three community programs in Babakan Village, Pangandaran: renewable energy classes for elementary school students, mangrove planting and a solar power plant (PLTS) installation.",
+      },
+      {
+        period: "2026",
+        title: "Major Orientation (OSJUR), Staff, Media and Information Division.",
+        place: "Universitas Padjadjaran",
+        description: "Designed Instagram feed posts to share information and announcements with participants.",
+      },
+      {
+        period: "2023 – 2024",
+        title: "MPK (Student Representative Council), OSIS Commissions Overseer.",
+        description: "Supervised and monitored OSIS programs in the Religious Affairs and Student Health divisions.",
+      },
+    ],
+  },
+  {
+    label: "Certifications & Training",
+    rows: [
+      {
+        period: "Aug 2026 – Sep 2026",
+        title: "Python Programming, Stage 1 (Batch 8).",
+        place: "Samsung Innovation Campus, Samsung Electronics Indonesia",
+        description: "Completed Stage 1: Python from the basics, including programming logic and problem solving.",
+      },
+    ],
+  },
+  {
+    label: "Skills & Languages",
+    rows: [
+      {
+        period: "Programming Languages",
+        title: "",
+        description: "C++, Java, Python, Swift, PHP, JavaScript, TypeScript, HTML, CSS, SQL, x86 Assembly",
+      },
+      {
+        period: "Frameworks & Libraries",
+        title: "",
+        description:
+          "Next.js, React, Laravel, Tailwind CSS, Java Swing (NetBeans GUI), MapLibre GL, Mapbox GL, Leaflet.js, Zustand, Zod, Recharts, Remotion, WebGazer, MediaPipe, Vitest",
+      },
+      {
+        period: "Backend, APIs & Security",
+        title: "",
+        description:
+          "REST API Design, Next.js Route Handlers, Gemini API, NASA POWER API, NASA FIRMS, Session & Cookies, Authentication & Authorization (role-based), Row-Level Security, Rate Limiting, Cloudflare Turnstile",
+      },
+      {
+        period: "Databases",
+        title: "",
+        description:
+          "MySQL, phpMyAdmin, Oracle Database, Oracle APEX, Supabase (PostgreSQL, PostGIS), Database Design (ERD, Normalization), Indexes, Views, Transactions, Replication",
+      },
+      {
+        period: "AI Tools & Prompting",
+        title: "",
+        description:
+          "ChatGPT, Claude (including Claude Code), Gemini (including Gemini for Education), Gemini API, Prompt Engineering, AI-Assisted Development",
+      },
+      {
+        period: "Hosting & Development Tools",
+        title: "",
+        description:
+          "Vercel, Cloudflare Pages, Cloudflare, Squarespace Domains, Visual Studio Code, Xcode, NetBeans, MAMP, Laravel Herd, Git, GitHub, Composer, Maven, Postman, DBngin, Google Colab",
+      },
+      {
+        period: "Design & Media",
+        title: "",
+        description:
+          "Figma, Jitter, draw.io, Tinkercad, Motion Graphics (Remotion), CapCut, iMovie, Audacity, GarageBand",
+      },
+      {
+        period: "Computer Science & Math",
+        title: "",
+        description:
+          "Data Structures & Algorithms, Object-Oriented Programming, Operating Systems, Computer Architecture, Discrete Mathematics, Numerical Methods, Linear Algebra, Calculus, Statistics",
+      },
+      {
+        period: "Languages",
+        title: "",
+        description: "Indonesian (Native), English (written and spoken), Thai, Arabic and Chinese (Elementary)",
+      },
+    ],
+  },
+];
