@@ -31,7 +31,7 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/${project.slug}`}
-      aria-label={`${project.name}: view case study`}
+      aria-label={`${project.name}: view project`}
       className="group flex w-full max-w-[450px] shrink-0 flex-col gap-3 outline-none md:w-[450px] desk:w-[550px] desk:max-w-none"
     >
       <div className="relative h-[350px] w-full overflow-hidden rounded-[24px] bg-placeholder md:h-[370px] desk:h-[450px]">
@@ -51,7 +51,7 @@ function ProjectCard({ project }: { project: Project }) {
             {project.description}
           </p>
           <span className="mt-auto inline-flex h-[43px] w-fit items-center rounded-full bg-white px-6 text-[16px] font-semibold uppercase leading-[19px] text-ink">
-            View case study
+            View project
           </span>
         </div>
       </div>
