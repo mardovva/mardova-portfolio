@@ -19,32 +19,48 @@ function slotClass(index: number, isLast: boolean) {
   return `${base} ${small} md:justify-end desk:h-[1200px] desk:items-center desk:justify-end desk:pr-16`;
 }
 
+function ChevronRight() {
+  return (
+    <svg viewBox="0 0 20 20" className="size-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7.5 4.5 13 10l-5.5 5.5" />
+    </svg>
+  );
+}
+
 function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/${project.slug}`}
       aria-label={`${project.name}: view case study`}
-      className="group relative block h-[350px] w-full max-w-[450px] shrink-0 overflow-hidden rounded-[24px] bg-placeholder outline-none md:h-[370px] md:w-[450px] desk:h-[450px] desk:w-[550px] desk:max-w-none"
+      className="group flex w-full max-w-[450px] shrink-0 flex-col gap-3 outline-none md:w-[450px] desk:w-[550px] desk:max-w-none"
     >
-      <Image
-        src={`/images/projects/${project.slug}.jpg`}
-        alt={`${project.name} preview`}
-        fill
-        sizes="(min-width: 1200px) 550px, 450px"
-        className="object-cover"
-      />
+      <div className="relative h-[350px] w-full overflow-hidden rounded-[24px] bg-placeholder md:h-[370px] desk:h-[450px]">
+        <Image
+          src={`/images/projects/${project.slug}.jpg`}
+          alt={`${project.name} preview`}
+          fill
+          sizes="(min-width: 1200px) 550px, 450px"
+          className="object-cover"
+        />
 
-      <div className="absolute inset-0 flex flex-col rounded-[24px] bg-[rgba(23,23,23,0.75)] p-8 opacity-0 backdrop-blur-[20px] transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100">
-        <h3 className="font-tight text-[28px] font-medium leading-[38px] tracking-[-0.02em] text-white">
-          {project.name}
-        </h3>
-        <p className="mt-3 line-clamp-3 font-tight text-[28px] font-medium leading-[38px] tracking-[-0.02em] text-stone">
-          {project.description}
-        </p>
-        <span className="mt-auto inline-flex h-[43px] w-fit items-center rounded-full bg-white px-6 text-[16px] font-semibold uppercase leading-[19px] text-ink">
-          View case study
-        </span>
+        <div className="absolute inset-0 flex flex-col rounded-[24px] bg-[rgba(23,23,23,0.75)] p-8 opacity-0 backdrop-blur-[20px] transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100">
+          <h3 className="font-tight text-[28px] font-medium leading-[38px] tracking-[-0.02em] text-white">
+            {project.name}
+          </h3>
+          <p className="mt-3 line-clamp-3 font-tight text-[28px] font-medium leading-[38px] tracking-[-0.02em] text-stone">
+            {project.description}
+          </p>
+          <span className="mt-auto inline-flex h-[43px] w-fit items-center rounded-full bg-white px-6 text-[16px] font-semibold uppercase leading-[19px] text-ink">
+            View case study
+          </span>
+        </div>
       </div>
+
+      {/* Project name under the card, always visible */}
+      <span className="flex items-center font-tight text-[24px] font-medium leading-[28px] tracking-[-0.02em] text-ink">
+        {project.name}
+        <ChevronRight />
+      </span>
     </Link>
   );
 }

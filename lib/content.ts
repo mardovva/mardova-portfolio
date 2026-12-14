@@ -134,7 +134,7 @@ export const projects: Project[] = [
 export const about = {
   headline: "Building platforms with AI features, from idea to deployment.",
   paragraph:
-    "Call me Mardova! I'm an Informatics Engineering student at Universitas Padjadjaran and a full-stack developer who builds web platforms with AI features, including Satwarta (Next.js, Supabase, Gemini API) and SunlitMap (Mapbox GL, Gemini API). I work in Python, Java, C++, JavaScript, TypeScript and PHP, on a foundation of data structures, operating systems, databases, linear algebra and numerical methods. I have led teams of 3 and 5 members at the UNESCO Global Youth Hackathon 2026 and Hackvidia Arkavidia 11.0, won awards in international and national competitions, and work remotely for two companies. Based in Bandung, West Java, and available for remote contract work.",
+    "Call me Mardova! I'm a Computer Science student at Universitas Padjadjaran and a full-stack developer who builds web platforms with AI features, including Satwarta (Next.js, Supabase, Gemini API) and SunlitMap (Mapbox GL, Gemini API). I work in Python, Java, C++, JavaScript, TypeScript and PHP, on a foundation of data structures, operating systems, databases, linear algebra and numerical methods. I have led teams of 3 and 5 members at the UNESCO Global Youth Hackathon 2026 and Hackvidia Arkavidia 11.0, won awards in international and national competitions, and work remotely for two companies. Based in Bandung, West Java, and available for remote contract work.",
 };
 
 export type Row = {
@@ -170,7 +170,7 @@ export const groups: Group[] = [
     rows: [
       {
         period: "Aug 2025 – Present",
-        title: "Universitas Padjadjaran, Bachelor of Informatics Engineering.",
+        title: "Universitas Padjadjaran, Bachelor of Computer Science.",
         place: "Sumedang, Indonesia",
         description:
           "Coursework includes Algorithms and Programming, Data Structures, Operating Systems, Database Systems I & II, Linear Algebra, Numerical Methods, Discrete Mathematics, Web Programming, Object-Oriented Programming and Computer Organization and Architecture.",
