@@ -5,7 +5,7 @@ export const site = {
   whatsappHref: "https://wa.me/6281323660796",
   emailHref: "mailto:mardovacs@gmail.com",
   linkedinHref: "https://www.linkedin.com/in/mardova",
-  timezone: "GMT +7",
+  timezone: "Bandung, Indonesia GMT+7",
   mapsHref: "https://www.google.com/maps/search/?api=1&query=Bandung%2040616",
 };
 
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     process: [
       "Built a platform where citizens report wildlife affected by wildfires, with Gemini-assisted animal detection on submitted photos, live statistics, MapLibre GL mapping with NASA FIRMS hotspot data, and region-based routing of reports to the responsible officers.",
       "Developed a Gemini chat assistant that gives citizens first-aid guidance for injured wildlife, and a donation system that links reports to pledges.",
-      "Secured the backend on Supabase PostgreSQL (PostGIS) with row-level security, server-only API route handlers, rate limiting and Cloudflare Turnstile bot protection; deployed on Vercel.",
+      "Secured the backend on Supabase PostgreSQL (PostGIS) with row-level security, server-only API route handlers, rate limiting, and Cloudflare Turnstile bot protection; deployed on Vercel.",
       "Technologies: Next.js, React, TypeScript, Tailwind CSS, MapLibre GL, Supabase, PostGIS, Gemini API, Cloudflare Turnstile, Vercel.",
     ],
     outcome: ["Deployed on Vercel and live online."],
@@ -68,9 +68,9 @@ export const projects: Project[] = [
     links: [{ label: "Live site", href: "https://sunlitmap.vercel.app" }],
     challenge: ["Let users judge solar energy feasibility straight from a map, without calculating it by hand."],
     process: [
-      "Built a platform where users draw land or rooftops on a map and get panel capacity, monthly production, investment, payback and CO2 impact estimates, with PDF report export.",
+      "Built a platform where users draw land or rooftops on a map and get panel capacity, monthly production, investment, payback, and CO2 impact estimates, with PDF report export.",
       "Integrated Google Gemini through server-side API routes for panel type and brand recommendations, and NASA POWER climate data cached on the server for 30 days.",
-      "Rebuilding the original Leaflet and vanilla JavaScript version as SunlitMap+ in Next.js and TypeScript, with Mapbox GL 3D terrain and buildings, Zustand state, Zod validation, Recharts and Vitest tests.",
+      "Rebuilding the original Leaflet and vanilla JavaScript version as SunlitMap+ in Next.js and TypeScript, with Mapbox GL 3D terrain and buildings, Zustand state, Zod validation, Recharts, and Vitest tests.",
       "Technologies: Next.js, TypeScript, Mapbox GL, Leaflet.js, Gemini API, NASA POWER API, Zustand, Zod, Recharts, jsPDF, Vitest.",
     ],
     outcome: [
@@ -92,8 +92,8 @@ export const projects: Project[] = [
     ],
     process: [
       "Led a 5-member team for Hackvidia Arkavidia 11.0 and drove the project end to end: idea, research, team organization, tech stack architecture, business plan, Lean Canvas, and the structure and components of the presentation video.",
-      "Implemented gaze-to-screen regression, One-Euro smoothing, calibration, blink detection and a head-movement guard on top of WebGazer and MediaPipe Face Mesh, with unit tests for the blink and gaze logic.",
-      "Designed a dwell-based two-level zone keyboard, quick phrases, word suggestions and a caregiver companion panel; produced the pitch visuals as 1920x1080 motion-graphic clips with Remotion.",
+      "Implemented gaze-to-screen regression, One-Euro smoothing, calibration, blink detection, and a head-movement guard on top of WebGazer and MediaPipe Face Mesh, with unit tests for the blink and gaze logic.",
+      "Designed a dwell-based two-level zone keyboard, quick phrases, word suggestions, and a caregiver companion panel; produced the pitch visuals as 1920x1080 motion-graphic clips with Remotion.",
       "Technologies: Next.js, React, TypeScript, Tailwind CSS, WebGazer, MediaPipe, Remotion.",
     ],
   },
@@ -127,12 +127,12 @@ export const projects: Project[] = [
     headline: "A gamified mobile app concept for dermatology patients, designed in Figma.",
     role: "UI/UX Designer",
     timeline: "2025 – Present",
-    challenge: ["Support education, habit building and behavior change for dermatology patients."],
+    challenge: ["Support education, habit building, and behavior change for dermatology patients."],
     process: [
-      "Designed a Figma prototype of a gamified mobile app for education, habit building and behavior change for dermatology patients.",
+      "Designed a Figma prototype of a gamified mobile app for education, habit building, and behavior change for dermatology patients.",
     ],
     outcome: [
-      "4th Place and Most Insightful Essay at the International Essay Competition & English Camp (Student Exchange Abroad, 2025 – 2026), among 84 teams from Indonesia, Malaysia, Pakistan and Thailand.",
+      "4th Place and Most Insightful Essay at the International Essay Competition & English Camp (Student Exchange Abroad, 2025 – 2026), among 84 teams from Indonesia, Malaysia, Pakistan, and Thailand.",
     ],
   },
 ];
@@ -140,7 +140,7 @@ export const projects: Project[] = [
 export const about = {
   headline: "Building platforms with AI features, from idea to deployment.",
   paragraph:
-    "Call me Mardova! I'm a Computer Science student at Universitas Padjadjaran and a full-stack developer who builds web platforms with AI features, including Satwarta (Next.js, Supabase, Gemini API) and SunlitMap (Mapbox GL, Gemini API). I work in Python, Java, C++, JavaScript, TypeScript and PHP, on a foundation of data structures, operating systems, databases, linear algebra and numerical methods. I have led teams of 3 and 5 members at the UNESCO Global Youth Hackathon 2026 and Hackvidia Arkavidia 11.0, won awards in international and national competitions, and work remotely for two companies. Based in Bandung, West Java, and available for remote contract work.",
+    "Call me Mardova! I'm a Computer Science student at Universitas Padjadjaran and a full-stack developer who builds web platforms with AI features, including Satwarta and SunlitMap. I work in Python, Java, C++, JavaScript, TypeScript, and PHP, on a foundation of data structures and algorithms, object-oriented programming, operating systems, databases, linear algebra, and numerical methods. I have led teams of 3 and 5 members at the UNESCO Global Youth Hackathon 2026 and Hackvidia Arkavidia 11.0, won awards in international and national competitions, and work remotely for two companies. Based in Bandung, West Java, Indonesia (GMT +7), and available for remote contract work.",
 };
 
 export type Row = {
@@ -148,6 +148,8 @@ export type Row = {
   title: string;
   place?: string;
   description?: string;
+  /** Logo of the organization, shown to the left of the title (a path under /public). */
+  logo?: string;
 };
 
 export type Group = { label: string; rows: Row[] };
@@ -159,15 +161,17 @@ export const groups: Group[] = [
       {
         period: "2026 – Present",
         title: "PT. Metaforma Consultans, Digitalization Initiative.",
+        logo: "/images/orgs/metaforma-consultans.png",
         place: "Remote, Bandung, Indonesia",
         description:
-          "Build the company profile website for a multidisciplinary consulting firm with Next.js, React, TypeScript, Tailwind CSS and Motion animations, exported as a static site. Set up the custom domain and hosting on Cloudflare Pages and optimized the site for Google Search.",
+          "Build the company profile website for a multidisciplinary consulting firm with Next.js, React, TypeScript, Tailwind CSS, and Motion animations, exported as a static site. Set up the custom domain and hosting on Cloudflare Pages and optimized the site for Google Search.",
       },
       {
         period: "2025 – Present",
         title: "PT Mardova Cipta Optima, Digitalization Initiative.",
+        logo: "/images/orgs/mardova-cipta-optima.png",
         place: "Remote, Bandung, Indonesia",
-        description: "Plan, post and manage content on the company's Instagram account since 2025.",
+        description: "Plan, post, and manage content on the company's Instagram account since 2025.",
       },
     ],
   },
@@ -177,9 +181,10 @@ export const groups: Group[] = [
       {
         period: "Aug 2025 – Present",
         title: "Universitas Padjadjaran, Bachelor of Computer Science.",
+        logo: "/images/orgs/universitas-padjadjaran.svg",
         place: "Sumedang, Indonesia",
         description:
-          "Coursework includes Algorithms and Programming, Data Structures, Operating Systems, Database Systems I & II, Linear Algebra, Numerical Methods, Discrete Mathematics, Web Programming, Object-Oriented Programming and Computer Organization and Architecture.",
+          "Coursework includes Algorithms and Programming, Data Structures, Operating Systems, Database Systems I & II, Linear Algebra, Numerical Methods, Discrete Mathematics, Web Programming, Object-Oriented Programming, and Computer Organization and Architecture.",
       },
       {
         period: "Jul 2022 – May 2025",
@@ -210,7 +215,7 @@ export const groups: Group[] = [
         period: "2025 – 2026",
         title: "4th Place and Most Insightful Essay.",
         place: "International Essay Competition & English Camp, Student Exchange Abroad",
-        description: "Among 84 teams from Indonesia, Malaysia, Pakistan and Thailand.",
+        description: "Among 84 teams from Indonesia, Malaysia, Pakistan, and Thailand.",
       },
       {
         period: "2023",
@@ -227,7 +232,7 @@ export const groups: Group[] = [
         title: "Energy Village SRE, Vice Head of Events Division.",
         place: "Universitas Padjadjaran",
         description:
-          "Planned three community programs in Babakan Village, Pangandaran: renewable energy classes for elementary school students, mangrove planting and a solar power plant (PLTS) installation.",
+          "Planned three community programs in Babakan Village, Pangandaran: renewable energy classes for elementary school students, mangrove planting, and a solar power plant (PLTS) installation.",
       },
       {
         period: "2026",
@@ -268,7 +273,7 @@ export const groups: Group[] = [
           "Next.js, React, Laravel, Tailwind CSS, Java Swing (NetBeans GUI), MapLibre GL, Mapbox GL, Leaflet.js, Zustand, Zod, Recharts, Remotion, WebGazer, MediaPipe, Vitest",
       },
       {
-        period: "Backend, APIs & Security",
+        period: "Backend, APIs, & Security",
         title: "",
         description:
           "REST API Design, Next.js Route Handlers, Gemini API, NASA POWER API, NASA FIRMS, Session & Cookies, Authentication & Authorization (role-based), Row-Level Security, Rate Limiting, Cloudflare Turnstile",
@@ -306,7 +311,8 @@ export const groups: Group[] = [
       {
         period: "Languages",
         title: "",
-        description: "Indonesian (Native), English (written and spoken), Thai, Arabic and Chinese (Elementary)",
+        description:
+          "Indonesian (Native), English (written and spoken), Thai (Elementary), Arabic (Elementary), Chinese (Elementary)",
       },
     ],
   },

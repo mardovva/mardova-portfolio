@@ -1,6 +1,6 @@
 # Mardova Portfolio
 
-Personal portfolio built with Next.js (App Router), Tailwind CSS v4 and Motion.
+Personal portfolio built with Next.js (App Router), Tailwind CSS v4, and Motion.
 
 ## Run locally
 
@@ -15,7 +15,7 @@ npm start        # serve the production build
 
 | What | File |
 | --- | --- |
-| Name, contacts, hero text, projects, About and education rows | `lib/content.ts` |
+| Name, contacts, hero text, projects, About, and education rows | `lib/content.ts` |
 | Profile photo | `public/images/profile-v3.jpg` |
 | Project card image | `public/images/projects/<slug>.jpg` (1100x900) |
 | Project detail hero image | `public/images/projects/<slug>-hero.jpg` (2880x1500) |

@@ -31,7 +31,7 @@ export function VideoBlock() {
           muted
           playsInline
           preload="auto"
-          aria-label="Showcase of Mardova's projects: Satwarta, SunlitMap, W MIL, Skinning and EyeVoice"
+          aria-label="Showcase of Mardova's projects: Satwarta, SunlitMap, W MIL, Skinning, and EyeVoice"
         />
       </motion.div>
     </section>
