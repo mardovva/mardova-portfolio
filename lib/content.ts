@@ -125,6 +125,9 @@ export const projects: Project[] = [
     process: [
       "Designed a Figma prototype of a gamified mobile app for education, habit building and behavior change for dermatology patients.",
     ],
+    outcome: [
+      "4th Place and Most Insightful Essay at the International Essay Competition & English Camp (Student Exchange Abroad, 2025 – 2026), among 84 teams from Indonesia, Malaysia, Pakistan and Thailand.",
+    ],
   },
 ];
 
