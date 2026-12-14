@@ -223,11 +223,11 @@ export const groups: Group[] = [
     label: "Leadership & Organizations",
     rows: [
       {
-        period: "2026 – Present",
+        period: "2026",
         title: "Energy Village SRE, Vice Head of Events Division.",
         place: "Universitas Padjadjaran",
         description:
-          "Plan three community programs in Babakan Village, Pangandaran: renewable energy classes for elementary school students, mangrove planting and a solar power plant (PLTS) installation.",
+          "Planned three community programs in Babakan Village, Pangandaran: renewable energy classes for elementary school students, mangrove planting and a solar power plant (PLTS) installation.",
       },
       {
         period: "2026",
