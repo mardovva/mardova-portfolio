@@ -11,6 +11,11 @@
 
   /* Framer "Desktop" breakpoint of the reference. */
   --breakpoint-desk: 75rem;
+
+  /* The showcase video block changes height at these widths in the reference:
+     345px below 810px, 500px up to 1300px, 850px from 1300px. */
+  --breakpoint-tab: 50.625rem;
+  --breakpoint-vid: 81.25rem;
 }
 
 html {
