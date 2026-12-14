@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoLink } from "./LogoLink";
+import { NavLogo } from "./NavLogo";
 import { site } from "@/lib/content";
 
 export function Nav() {
@@ -7,7 +8,7 @@ export function Nav() {
     <header className="sticky top-0 z-50 h-[76px] bg-white/80 backdrop-blur-[15px]">
       <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between px-5 md:px-8 desk:px-[51px]">
         <LogoLink className="text-[16px] font-semibold uppercase leading-[19px] text-ink">
-          {site.name}
+          <NavLogo name={site.name} />
         </LogoLink>
         <div className="flex items-center gap-8">
           <nav className="nav-links hidden gap-8 text-[16px] font-semibold uppercase leading-[19px] text-ink md:flex">

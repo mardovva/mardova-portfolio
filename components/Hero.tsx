@@ -63,6 +63,7 @@ export function Hero() {
       <div className="grid grid-cols-1 md:grid-cols-[588fr_748fr]">
         <div className="pt-10 md:pt-20">
           <motion.div
+            id="hero-photo"
             className="size-[220px] overflow-hidden rounded-full bg-placeholder md:size-[clamp(200px,24.3vw,350px)]"
             // Starts rotated so the head looks upright, then spins back to the
             // photo's natural head tilt.
