@@ -190,7 +190,7 @@ export const groups: Group[] = [
     rows: [
       {
         period: "Aug 2025 – Present",
-        title: "Universitas Padjadjaran, Bachelor of Computer Science.",
+        title: "Universitas Padjadjaran, Undergraduate in Computer Science.",
         logo: "/images/orgs/universitas-padjadjaran.svg",
         place: "Sumedang, Indonesia",
         description:
