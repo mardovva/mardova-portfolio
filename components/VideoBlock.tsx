@@ -22,10 +22,10 @@ export function VideoBlock() {
       >
         <video
           className="size-full object-cover"
-          src="/videos/showcase-v3.mp4"
+          src="/videos/showcase-v5.mp4"
           // The video starts on a black frame, so no poster is shown while it loads
           // (the block itself is black). Only with "reduce motion" a still is shown.
-          poster={reduce ? "/images/showcase-poster-v3.jpg" : undefined}
+          poster={reduce ? "/images/showcase-poster-v5.jpg" : undefined}
           autoPlay={!reduce}
           loop
           muted
