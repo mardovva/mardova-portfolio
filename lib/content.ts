@@ -5,6 +5,7 @@ export const site = {
   whatsappHref: "https://wa.me/6281323660796",
   emailHref: "mailto:mardovacs@gmail.com",
   linkedinHref: "https://www.linkedin.com/in/mardova",
+  githubHref: "https://github.com/mardovva",
   timezone: "Bandung, Indonesia GMT+7",
   mapsHref: "https://www.google.com/maps/search/?api=1&query=Bandung%2040616",
 };

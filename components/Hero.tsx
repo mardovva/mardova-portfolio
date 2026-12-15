@@ -13,7 +13,7 @@ const SWEEP_LEAD = 0.12; // highlight starts this long after the last character 
 const SWEEP_DURATION = 0.4;
 const PARAGRAPH_STAGGER = 0.15; // gap between paragraphs / lines
 const NEXT_TEXT_OVERLAP = 0.15; // next text starts this long before the highlight ends
-const READ_PAUSE = 0.5; // pause after a line is fully visible, before the next line comes in
+const LINE_GAP = 0.15; // the next line starts this long after the last character of the line before it has started
 
 /** Seconds from page load until the highlight on `text` has finished. */
 function highlightEnd(text: string, delay: number, stagger: number) {
@@ -47,12 +47,12 @@ function HighlightedLine({ text, delay, stagger }: { text: string; delay: number
 
 /**
  * Start time of line `index` of a paragraph. The first line starts at `start`; every
- * following line starts READ_PAUSE after the line before it has finished appearing.
+ * following line starts LINE_GAP after the last character of the line before it has started.
  */
 function lineDelay(lines: string[], index: number, start: number) {
   let delay = start;
   for (let l = 1; l <= index; l++) {
-    delay += Array.from(lines[l - 1]).length * CHAR_STAGGER + CHAR_FADE + READ_PAUSE;
+    delay += Array.from(lines[l - 1]).length * CHAR_STAGGER + LINE_GAP;
   }
   return delay;
 }
