@@ -162,7 +162,7 @@ export const groups: Group[] = [
     rows: [
       {
         period: "2026 – Present",
-        title: "PT. Metaforma Consultans, Digitalization Initiative.",
+        title: "Metaforma Consultans, Digitalization Initiative.",
         logo: "/images/orgs/metaforma-consultans.png",
         place: "Remote, Bandung, Indonesia",
         description:
@@ -170,7 +170,7 @@ export const groups: Group[] = [
       },
       {
         period: "2025 – Present",
-        title: "PT Mardova Cipta Optima, Digitalization Initiative.",
+        title: "Mardova Cipta Optima, Digitalization Initiative.",
         logo: "/images/orgs/mardova-cipta-optima.png",
         place: "Remote, Bandung, Indonesia",
         description: "Plan, post, and manage content on the company's Instagram account since 2025.",
@@ -262,6 +262,7 @@ export const groups: Group[] = [
       {
         period: "Aug 2026 – Sep 2026",
         title: "Python Programming, Stage 1 (Batch 8).",
+        logo: "/images/orgs/samsung-innovation-campus.png",
         place: "Samsung Innovation Campus, Samsung Electronics Indonesia",
         description: "Completed Stage 1: Python from the basics, including programming logic and problem solving.",
       },

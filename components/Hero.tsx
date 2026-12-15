@@ -6,13 +6,14 @@ import { SplitChars } from "./SplitChars";
 import { hero } from "@/lib/content";
 
 // Timing of the hero text animation, in seconds.
-const CHAR_FADE = 0.45; // one character fading in (see SplitChars)
-const CHAR_STAGGER = 0.006; // gap between two characters
+const CHAR_FADE = 0.6; // one character fading in (see SplitChars)
+const CHAR_STAGGER = 0.009; // gap between two characters
 const FIRST_DELAY = 0.35; // first line starts this long after page load
 const SWEEP_LEAD = 0.12; // highlight starts this long after the last character starts
 const SWEEP_DURATION = 0.4;
 const PARAGRAPH_STAGGER = 0.15; // gap between paragraphs / lines
 const NEXT_TEXT_OVERLAP = 0.15; // next text starts this long before the highlight ends
+const READ_PAUSE = 0.5; // pause after a line is fully visible, before the next line comes in
 
 /** Seconds from page load until the highlight on `text` has finished. */
 function highlightEnd(text: string, delay: number, stagger: number) {
@@ -42,6 +43,18 @@ function HighlightedLine({ text, delay, stagger }: { text: string; delay: number
       </motion.span>
     </span>
   );
+}
+
+/**
+ * Start time of line `index` of a paragraph. The first line starts at `start`; every
+ * following line starts READ_PAUSE after the line before it has finished appearing.
+ */
+function lineDelay(lines: string[], index: number, start: number) {
+  let delay = start;
+  for (let l = 1; l <= index; l++) {
+    delay += Array.from(lines[l - 1]).length * CHAR_STAGGER + CHAR_FADE + READ_PAUSE;
+  }
+  return delay;
 }
 
 // A paragraph with a line break must stay one line per row on desktop; the font
@@ -107,7 +120,7 @@ export function Hero() {
                     ) : (
                       <SplitChars
                         text={line}
-                        delay={afterHighlight + (i - 1) * PARAGRAPH_STAGGER + l * PARAGRAPH_STAGGER}
+                        delay={lineDelay(p.split("\n"), l, afterHighlight + (i - 1) * PARAGRAPH_STAGGER)}
                         stagger={CHAR_STAGGER}
                         duration={CHAR_FADE}
                       />
