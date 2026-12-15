@@ -72,7 +72,18 @@ export function ProjectDetail({ project }: { project: Project }) {
             <div className="grid grid-cols-1 md:grid-cols-[597fr_739fr]">
               <div className="pr-0 pt-10 md:pr-12 md:pt-20">
                 <h1 className="font-tight text-[clamp(48px,6.1vw,88px)] font-medium leading-[1.19] tracking-[-0.02em] text-ink">
-                  <SplitChars text={project.name} delay={0.1} stagger={0.03} />
+                  {project.logo ? (
+                    <Image
+                      src={`/images/projects/${project.slug}-logo.png`}
+                      alt={project.name}
+                      width={project.logo.width}
+                      height={project.logo.height}
+                      priority
+                      className="h-auto max-h-[clamp(64px,8vw,112px)] w-auto max-w-full object-contain object-left"
+                    />
+                  ) : (
+                    <SplitChars text={project.name} delay={0.1} stagger={0.03} />
+                  )}
                 </h1>
               </div>
               <div className="flex flex-col gap-12 pt-6 md:pt-[88px]">

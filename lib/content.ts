@@ -36,6 +36,8 @@ export type Project = {
   /** Optional picture under "The process" (file in public/images/projects). Without it a grey placeholder shows. */
   processImage?: string;
   outcome?: string[];
+  /** Optional logo shown in place of the name text at the top of the detail page (public/images/projects/<slug>-logo.png). */
+  logo?: { width: number; height: number };
 };
 
 // Selected projects. Each one gets a card on the home page and a detail page at /<slug>.
@@ -43,6 +45,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "satwarta",
+    logo: { width: 1528, height: 252 },
     name: "Satwarta",
     description: "AI-based wildlife identification and rescue platform for animals affected by wildfires.",
     headline:
@@ -63,6 +66,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sunlitmap",
+    logo: { width: 1269, height: 247 },
     name: "SunlitMap",
     description: "AI-based solar energy feasibility platform with map drawing and PDF reports.",
     headline: "An AI-based solar energy feasibility platform: draw land or a rooftop on a map and get an estimate.",
@@ -82,6 +86,7 @@ export const projects: Project[] = [
   },
   {
     slug: "eyevoice",
+    logo: { width: 1274, height: 203 },
     processImage: "/images/projects/eyevoice-process.jpg",
     name: "EyeVoice",
     description: "Eye-gaze and blink communication prototype, led by a team of five.",
@@ -102,6 +107,7 @@ export const projects: Project[] = [
   },
   {
     slug: "w-mil",
+    logo: { width: 1926, height: 506 },
     processImage: "/images/projects/w-mil-process.jpg",
     name: "W MIL!",
     description: "Figma prototype that flags hate speech and misinformation before a message is sent.",
@@ -124,6 +130,7 @@ export const projects: Project[] = [
   },
   {
     slug: "skinning",
+    logo: { width: 1241, height: 316 },
     processImage: "/images/projects/skinning-process.jpg",
     name: "Skinning",
     description: "Gamified dermatology health app, designed as a Figma concept.",
