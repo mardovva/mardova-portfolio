@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Reveal } from "./Reveal";
 import { about, groups, type Row } from "@/lib/content";
+import { LogoList } from "./LogoList";
 import { logoFor, splitSkills } from "@/lib/logos";
 
 const cols = "grid grid-cols-1 gap-4 md:grid-cols-[477fr_739fr] md:gap-[120px]";
@@ -17,16 +18,10 @@ function SkillList({ list, spaced }: { list: string; spaced: boolean }) {
     return <p className={`${descriptionClass} ${spaced ? "mt-4" : ""}`}>{list}</p>;
   }
   return (
-    <ul className={`flex flex-wrap gap-x-6 gap-y-3 ${descriptionClass} ${spaced ? "mt-4" : ""}`}>
-      {skills.map(({ name, logo }) => (
-        <li key={name} className="inline-flex items-center gap-2">
-          {logo ? (
-            <Image src={logo} alt="" aria-hidden="true" width={24} height={24} unoptimized className="size-6 shrink-0 object-contain" />
-          ) : null}
-          <span>{name}</span>
-        </li>
-      ))}
-    </ul>
+    <LogoList
+      items={skills.map((skill) => skill.name)}
+      className={`${descriptionClass} ${spaced ? "mt-4" : ""}`}
+    />
   );
 }
 
@@ -34,16 +29,16 @@ function TimelineRow({ row, withLogos = false }: { row: Row; withLogos?: boolean
   return (
     <Reveal className={cols}>
       <p className="text-[24px] font-medium leading-[33.6px] tracking-[-0.04em] text-ink">{row.period}</p>
-      <div className={row.logo ? "flex items-start gap-3" : undefined}>
+      <div className={row.logo ? "md:flex md:items-start md:gap-3" : undefined}>
         {row.logo ? (
           <Image
             src={row.logo}
             alt=""
             aria-hidden="true"
-            width={44}
+            width={56}
             height={32}
             unoptimized
-            className="h-8 w-11 shrink-0 object-contain object-left"
+            className="float-left mr-3 h-8 w-11 shrink-0 object-contain object-left md:float-none md:mr-0 md:w-14"
           />
         ) : null}
         <div className="min-w-0">

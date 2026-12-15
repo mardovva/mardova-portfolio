@@ -30,6 +30,8 @@ export type Project = {
   links?: { label: string; href: string }[];
   challenge?: string[];
   process?: string[];
+  /** Tools used, shown under "The process" with their logos (files in public/images/logos, see lib/logos.ts). */
+  tech?: string[];
   /** Optional picture under "The process" (file in public/images/projects). Without it a grey placeholder shows. */
   processImage?: string;
   outcome?: string[];
@@ -47,6 +49,7 @@ export const projects: Project[] = [
     role: "Full-Stack Developer",
     timeline: "2026",
     links: [{ label: "Live site", href: "https://satwarta.vercel.app" }],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MapLibre GL", "Supabase", "PostGIS", "Gemini API", "Cloudflare Turnstile", "Vercel"],
     challenge: [
       "Citizens who find wildlife affected by wildfires need a simple way to report it, and the responsible officers need to receive that report in their own region.",
     ],
@@ -54,7 +57,6 @@ export const projects: Project[] = [
       "Built a platform where citizens report wildlife affected by wildfires, with Gemini-assisted animal detection on submitted photos, live statistics, MapLibre GL mapping with NASA FIRMS hotspot data, and region-based routing of reports to the responsible officers.",
       "Developed a Gemini chat assistant that gives citizens first-aid guidance for injured wildlife, and a donation system that links reports to pledges.",
       "Secured the backend on Supabase PostgreSQL (PostGIS) with row-level security, server-only API route handlers, rate limiting, and Cloudflare Turnstile bot protection; deployed on Vercel.",
-      "Technologies: Next.js, React, TypeScript, Tailwind CSS, MapLibre GL, Supabase, PostGIS, Gemini API, Cloudflare Turnstile, Vercel.",
     ],
     outcome: ["Deployed on Vercel and live online."],
   },
@@ -66,12 +68,12 @@ export const projects: Project[] = [
     role: "Full-Stack Developer",
     timeline: "2026",
     links: [{ label: "Live site", href: "https://sunlitmap.vercel.app" }],
+    tech: ["Next.js", "TypeScript", "Mapbox GL", "Leaflet.js", "Gemini API", "NASA POWER API", "Zustand", "Zod", "Recharts", "jsPDF", "Vitest"],
     challenge: ["Let users judge solar energy feasibility straight from a map, without calculating it by hand."],
     process: [
       "Built a platform where users draw land or rooftops on a map and get panel capacity, monthly production, investment, payback, and CO2 impact estimates, with PDF report export.",
       "Integrated Google Gemini through server-side API routes for panel type and brand recommendations, and NASA POWER climate data cached on the server for 30 days.",
       "Rebuilding the original Leaflet and vanilla JavaScript version as SunlitMap+ in Next.js and TypeScript, with Mapbox GL 3D terrain and buildings, Zustand state, Zod validation, Recharts, and Vitest tests.",
-      "Technologies: Next.js, TypeScript, Mapbox GL, Leaflet.js, Gemini API, NASA POWER API, Zustand, Zod, Recharts, jsPDF, Vitest.",
     ],
     outcome: [
       "Presented SunlitMap as a smart energy transition solution at the International Undergraduate Essay Competition UNLIMITED 2026 (BEM FT Universitas Diponegoro), and won Best Innovation and Best Presentation.",
@@ -87,6 +89,7 @@ export const projects: Project[] = [
     role: "Team Lead (5 members)",
     timeline: "2026",
     links: [{ label: "Watch the EyeVoice video on YouTube", href: "https://youtu.be/czr_jW7Db4I" }],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "WebGazer", "MediaPipe", "Remotion"],
     challenge: [
       "Let people with severe motor impairments communicate with an ordinary webcam, with all camera processing in the browser and no image leaving the device.",
     ],
@@ -94,7 +97,6 @@ export const projects: Project[] = [
       "Led a 5-member team for Hackvidia Arkavidia 11.0 and drove the project end to end: idea, research, team organization, tech stack architecture, business plan, Lean Canvas, and the structure and components of the presentation video.",
       "Implemented gaze-to-screen regression, One-Euro smoothing, calibration, blink detection, and a head-movement guard on top of WebGazer and MediaPipe Face Mesh, with unit tests for the blink and gaze logic.",
       "Designed a dwell-based two-level zone keyboard, quick phrases, word suggestions, and a caregiver companion panel; produced the pitch visuals as 1920x1080 motion-graphic clips with Remotion.",
-      "Technologies: Next.js, React, TypeScript, Tailwind CSS, WebGazer, MediaPipe, Remotion.",
     ],
   },
   {
@@ -107,7 +109,7 @@ export const projects: Project[] = [
     role: "Project Manager",
     timeline: "2026",
     links: [
-      { label: "Project link", href: "https://bit.ly/WMIL" },
+      { label: "Project link", href: "https://www.figma.com/proto/WvjL1kTivnu4ISzNEffz1B/W-MIL--learning-app?node-id=335-1703&p=f&viewport=-285%2C-710%2C0.67&t=JE7AIRwSFLSgiwlg-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=335%3A1703&page-id=0%3A1" },
       { label: "Watch the W MIL! video on YouTube", href: "https://youtu.be/LknzLipFJk4" },
     ],
     challenge: ["Flag hate speech and misinformation before a message is sent."],
@@ -126,7 +128,7 @@ export const projects: Project[] = [
     description: "Gamified dermatology health app, designed as a Figma concept.",
     headline: "A gamified mobile app concept for dermatology patients, designed in Figma.",
     role: "UI/UX Designer",
-    timeline: "2025 – Present",
+    timeline: "2025 – 2026",
     challenge: ["Support education, habit building, and behavior change for dermatology patients."],
     process: [
       "Designed a Figma prototype of a gamified mobile app for education, habit building, and behavior change for dermatology patients.",
@@ -140,7 +142,7 @@ export const projects: Project[] = [
 export const about = {
   headline: "Building platforms with AI features, from idea to deployment.",
   paragraph:
-    "Call me Mardova! I'm a Computer Science student at Universitas Padjadjaran and a full-stack developer who builds web platforms with AI features, including Satwarta and SunlitMap. I work in Python, Java, C++, JavaScript, TypeScript, and PHP, on a foundation of data structures and algorithms, object-oriented programming, operating systems, databases, linear algebra, and numerical methods. I have led teams of 3 and 5 members at the UNESCO Global Youth Hackathon 2026 and Hackvidia Arkavidia 11.0, won awards in international and national competitions, and work remotely for two companies. Based in Bandung, West Java, Indonesia (GMT +7), and available for remote contract work.",
+    "Call me Mardova, I'm a Computer Science student at Universitas Padjadjaran and a full-stack developer who builds platforms with AI features. I have led teams of 3 and 5 members at the UNESCO Global Youth Hackathon 2026, IYREF Hackathon, and Hackvidia Arkavidia 11.0, won awards in international and national competitions, and work remotely for two companies. Based in Bandung, West Java, Indonesia (GMT +7), and available for remote contract work!",
 };
 
 export type Row = {
@@ -189,6 +191,7 @@ export const groups: Group[] = [
       {
         period: "Jul 2022 – May 2025",
         title: "Madrasah Aliyah Swasta Zakaria, Mathematics and Natural Science (MIPA).",
+        logo: "/images/orgs/zakaria.png",
         place: "Bandung, Indonesia",
         description: "Graduated with a high score of 96.95/100.",
       },
@@ -200,6 +203,7 @@ export const groups: Group[] = [
       {
         period: "2026",
         title: "Best Innovation and Best Presentation.",
+        logo: "/images/orgs/unlimited.png",
         place: "International Undergraduate Essay Competition UNLIMITED 2026",
         description:
           "Presented SunlitMap as a smart energy transition solution under the theme “The Industry 6.0 Nexus.” Organized by BEM FT Universitas Diponegoro.",
@@ -207,6 +211,7 @@ export const groups: Group[] = [
       {
         period: "2026",
         title: "UNESCO Global Youth Hackathon 2026.",
+        logo: "/images/orgs/unesco.svg",
         place: "UNESCO Media and Information Literacy",
         description:
           "Submitted W MIL! under the theme “Play Your Path: Youth Designing the Future of Media and Information Literacy.”",
@@ -214,12 +219,14 @@ export const groups: Group[] = [
       {
         period: "2025 – 2026",
         title: "4th Place and Most Insightful Essay.",
+        logo: "/images/orgs/icec.png",
         place: "International Essay Competition & English Camp, Student Exchange Abroad",
         description: "Among 84 teams from Indonesia, Malaysia, Pakistan, and Thailand.",
       },
       {
         period: "2023",
         title: "2nd Place, National Mathematics Essay Competition.",
+        logo: "/images/orgs/gmm-v2.png",
         place: "BEM Himatika “Identika”, Universitas Pendidikan Indonesia",
       },
     ],
@@ -230,6 +237,7 @@ export const groups: Group[] = [
       {
         period: "2026",
         title: "Energy Village SRE, Vice Head of Events Division.",
+        logo: "/images/orgs/energy-village.png",
         place: "Universitas Padjadjaran",
         description:
           "Planned three community programs in Babakan Village, Pangandaran: renewable energy classes for elementary school students, mangrove planting, and a solar power plant (PLTS) installation.",
@@ -237,6 +245,7 @@ export const groups: Group[] = [
       {
         period: "2026",
         title: "Major Orientation (OSJUR), Staff, Media and Information Division.",
+        logo: "/images/orgs/himatif.png",
         place: "Universitas Padjadjaran",
         description: "Designed Instagram feed posts to share information and announcements with participants.",
       },

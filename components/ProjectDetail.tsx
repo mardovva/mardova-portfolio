@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LogoList } from "./LogoList";
 import { NextProject } from "./NextProject";
 import { PageEnter } from "./PageEnter";
 import { Reveal } from "./Reveal";
@@ -102,7 +103,14 @@ export function ProjectDetail({ project }: { project: Project }) {
       <div className={column}>
         <TextSection first title="The challenge" paragraphs={project.challenge ?? SOON} />
 
-        <TextSection title="The process" paragraphs={project.process ?? SOON} />
+        <TextSection title="The process" paragraphs={project.process ?? SOON}>
+          {project.tech ? (
+            <div className="flex flex-col gap-3">
+              <p className="text-[16px] font-semibold leading-[19px] text-muted">Technologies</p>
+              <LogoList items={project.tech} />
+            </div>
+          ) : null}
+        </TextSection>
         <div className="px-5 pt-[70px] md:px-8">
           <Reveal className="mx-auto w-full max-w-[1200px]">
             {project.processImage ? (
