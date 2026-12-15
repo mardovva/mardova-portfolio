@@ -142,7 +142,7 @@ export const projects: Project[] = [
 export const about = {
   headline: "Building platforms with AI features, from idea to deployment.",
   paragraph:
-    "Call me Mardova, I'm a Computer Science student at Universitas Padjadjaran and a full-stack developer who builds platforms with AI features. I have led teams of 3 and 5 members at the UNESCO Global Youth Hackathon 2026, IYREF Hackathon, and Hackvidia Arkavidia 11.0, won awards in international and national competitions, and work remotely for two companies. Based in Bandung, West Java, Indonesia (GMT +7), and available for remote contract work!",
+    "I'm Mardova, a Computer Science student at Universitas Padjadjaran and a full-stack developer who builds platforms with AI features. I have led teams of 3 and 5 members at the UNESCO Global Youth Hackathon 2026, IYREF Hackathon, and Hackvidia Arkavidia 11.0, won awards in international and national competitions, and work remotely for two companies. Based in Bandung, West Java, Indonesia (GMT +7), and available for remote contract work!",
 };
 
 export type Row = {
