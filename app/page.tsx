@@ -1,4 +1,5 @@
 import { About } from "@/components/About";
+import { Contributions } from "@/components/Contributions";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Nav } from "@/components/Nav";
@@ -21,6 +22,7 @@ export default function Home() {
         <div className={column}>
           <Work />
           <About />
+          <Contributions />
         </div>
       </main>
       <div className={column}>

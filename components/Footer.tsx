@@ -25,7 +25,7 @@ const contacts = [
 
 export function Footer() {
   return (
-    <footer id="contact" className="mx-5 border-t border-ink/10 pb-10 pt-[115px] md:mx-8">
+    <footer id="contact" className="mx-5 pb-10 pt-[115px] md:mx-8">
       <Reveal className="flex flex-col items-center gap-9">
         <h2 className="max-w-[1000px] text-center font-tight text-[clamp(56px,8.82vw,127px)] font-medium leading-none tracking-[-0.03em] text-ink">
           Meet me in your thumb

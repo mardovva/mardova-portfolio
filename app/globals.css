@@ -9,6 +9,13 @@
   --color-stone: #c9c8c8;
   --color-placeholder: #e5e4df;
 
+  /* Contribution graph, lightest (no activity) to darkest. */
+  --color-contrib-0: #fbe4ee;
+  --color-contrib-1: #f7b3d0;
+  --color-contrib-2: #ee78ab;
+  --color-contrib-3: #e0307f;
+  --color-contrib-4: #a8105a;
+
   /* Framer "Desktop" breakpoint of the reference. */
   --breakpoint-desk: 75rem;
 
