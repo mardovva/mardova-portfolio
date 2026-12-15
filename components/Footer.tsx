@@ -1,8 +1,16 @@
 import { Reveal } from "./Reveal";
 import { site } from "@/lib/content";
 
+// Icon-only pill. The label sits in a grid cell that animates from 0fr to 1fr, so it
+// slides open on hover or keyboard focus. Touch screens have no hover, so they always show it.
 const pill =
-  "inline-flex h-11 items-center gap-2 rounded-full bg-ink pl-4 pr-6 text-[16px] font-semibold uppercase leading-[19px] text-white transition-colors duration-200 hover:bg-[#333]";
+  "group inline-flex h-11 items-center rounded-full bg-ink px-[10px] text-[16px] font-semibold uppercase leading-[19px] text-white outline-none transition-colors duration-200 hover:bg-[#333] focus-visible:bg-[#333] focus-visible:ring-2 focus-visible:ring-contrib-3 focus-visible:ring-offset-2";
+
+const reveal =
+  "grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr] [@media(hover:none)]:grid-cols-[1fr] motion-reduce:transition-none";
+
+const revealText =
+  "block whitespace-nowrap pl-2 pr-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:delay-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none";
 
 // Icons from Remix Icon (Apache 2.0), 24px grid, drawn in the pill's text colour.
 const icons = {
@@ -41,13 +49,17 @@ export function Footer() {
                 <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 shrink-0 fill-current">
                   <path d={c.icon} />
                 </svg>
-                {c.label}
+                <span className={reveal}>
+                  <span className="min-w-0 overflow-hidden">
+                    <span className={revealText}>{c.label}</span>
+                  </span>
+                </span>
               </a>
             </li>
           ))}
         </ul>
       </Reveal>
-      <p className="mt-[120px] text-center text-[16px] font-medium leading-[19px] text-muted">
+      <p className="mt-[120px] border-t border-ink/10 pt-8 text-center text-[16px] font-medium leading-[19px] text-muted">
         &copy; 2026 {site.name}
       </p>
     </footer>
