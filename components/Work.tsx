@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FeaturedTitle } from "./FeaturedTitle";
 import { projects, type Project } from "@/lib/content";
 
 /**
@@ -31,6 +32,7 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/${project.slug}`}
+      data-project-card=""
       aria-label={`${project.name}: view project`}
       className="group flex w-full max-w-[450px] shrink-0 flex-col gap-3 outline-none md:w-[450px] desk:w-[550px] desk:max-w-none"
     >
@@ -69,13 +71,8 @@ export function Work() {
   return (
     <section id="work" className="relative flex flex-col gap-5 bg-white px-5 md:px-8">
       {/* Sticky title: stays centered while the project cards scroll over it. */}
-      <div className="sticky top-0 z-[1] flex h-screen flex-col items-center justify-center gap-12">
-        <h2 className="w-full text-center font-tight text-[min(14.444vw,208px)] font-medium leading-none tracking-[-0.03em] text-ink">
-          Featured work
-        </h2>
-        <p className="text-center text-[20px] font-semibold uppercase leading-5 text-muted">
-          (Scroll to explore &amp; tap for details)
-        </p>
+      <div className="sticky top-0 z-[1] flex h-screen flex-col items-center justify-center">
+        <FeaturedTitle />
       </div>
 
       {projects.map((project, i) => (
