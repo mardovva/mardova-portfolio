@@ -3,13 +3,33 @@ import { LogoLink } from "./LogoLink";
 import { NavLogo } from "./NavLogo";
 import { site } from "@/lib/content";
 
-export function Nav() {
+function BackIcon() {
+  return (
+    <svg viewBox="0 0 20 20" className="size-5 transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M16 10H4M9 5l-5 5 5 5" />
+    </svg>
+  );
+}
+
+/** `back`: on a project page, show a button that returns to the Work section of the home page. */
+export function Nav({ back = false }: { back?: boolean }) {
   return (
     <header className="sticky top-0 z-50 h-[76px] bg-white/80 backdrop-blur-[15px]">
       <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between px-5 md:px-8 desk:px-[51px]">
-        <LogoLink className="text-[16px] font-semibold uppercase leading-[19px] text-ink">
-          <NavLogo name={site.name} />
-        </LogoLink>
+        <div className="flex items-center gap-3">
+          {back ? (
+            <Link
+              href="/#work"
+              aria-label="Back to projects"
+              className="group grid size-11 place-items-center rounded-full border border-ink/10 text-ink transition-colors duration-200 hover:bg-ink hover:text-white focus-visible:bg-ink focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-contrib-3 focus-visible:ring-offset-2"
+            >
+              <BackIcon />
+            </Link>
+          ) : null}
+          <LogoLink className="text-[16px] font-semibold uppercase leading-[19px] text-ink">
+            <NavLogo name={site.name} />
+          </LogoLink>
+        </div>
         <div className="flex items-center gap-8">
           <nav className="nav-links hidden gap-8 text-[16px] font-semibold uppercase leading-[19px] text-ink md:flex">
             <Link href="/#work">Work</Link>

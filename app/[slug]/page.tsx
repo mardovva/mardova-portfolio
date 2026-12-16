@@ -26,7 +26,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <Nav />
+      <Nav back />
       <main>
         <ProjectDetail project={project} />
       </main>
