@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { HeroOrnaments } from "./HeroOrnaments";
 import { SplitChars } from "./SplitChars";
 import { hero } from "@/lib/content";
 
@@ -71,6 +72,16 @@ export function Hero() {
     highlightEnd(firstLines[lastIndex], FIRST_DELAY + lastIndex * PARAGRAPH_STAGGER, CHAR_STAGGER) -
     NEXT_TEXT_OVERLAP;
 
+  // When the last text has finished appearing; the logo ornaments pop in after that.
+  let textEnd = highlightEnd(firstLines[lastIndex], FIRST_DELAY + lastIndex * PARAGRAPH_STAGGER, CHAR_STAGGER);
+  hero.paragraphs.forEach((p, i) => {
+    if (i === 0) return;
+    const lines = p.split("\n");
+    const last = lines.length - 1;
+    const start = lineDelay(lines, last, afterHighlight + (i - 1) * PARAGRAPH_STAGGER);
+    textEnd = Math.max(textEnd, start + Array.from(lines[last]).length * CHAR_STAGGER + CHAR_FADE);
+  });
+
   return (
     <section id="top" className="mx-5 pb-[120px] md:px-8">
       <div className="grid grid-cols-1 md:grid-cols-[588fr_748fr]">
@@ -100,9 +111,12 @@ export function Hero() {
         </div>
 
         <div className="flex flex-col gap-12 pt-10 md:pt-20">
-          <h1 className="font-tight text-[clamp(56px,8.82vw,127px)] font-medium leading-none tracking-[-0.03em] text-ink">
-            <SplitChars text={hero.title} delay={0.05} stagger={0.02} duration={0.5} />
-          </h1>
+          <div className="relative">
+            <h1 className="relative font-tight text-[clamp(56px,8.82vw,127px)] font-medium leading-none tracking-[-0.03em] text-ink">
+              <SplitChars text={hero.title} delay={0.05} stagger={0.02} duration={0.5} />
+            </h1>
+            <HeroOrnaments delay={textEnd + 0.1} />
+          </div>
           <div className="flex max-w-[560px] flex-col gap-6 text-[20px] font-medium leading-6 text-ink">
             {hero.paragraphs.map((p, i) => (
               <p key={i}>

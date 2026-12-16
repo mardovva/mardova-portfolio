@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <>
       <Nav />
-      <main>
+      <main className="overflow-x-clip">
         <div className={column}>
           <Hero />
         </div>
