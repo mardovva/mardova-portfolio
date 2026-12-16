@@ -47,7 +47,11 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "satwarta",
-    outcomeImages: [null, "/images/projects/satwarta-outcome-2.jpg", null],
+    outcomeImages: [
+      "/images/projects/satwarta-outcome-1.jpg",
+      "/images/projects/satwarta-outcome-2.jpg",
+      "/images/projects/satwarta-outcome-3.jpg",
+    ],
     logo: { width: 1528, height: 252 },
     name: "Satwarta",
     description: "AI-based wildlife identification and rescue platform for animals affected by wildfires.",
