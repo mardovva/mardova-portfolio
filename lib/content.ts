@@ -38,6 +38,8 @@ export type Project = {
   outcome?: string[];
   /** Optional logo shown in place of the name text at the top of the detail page (public/images/projects/<slug>-logo.png). */
   logo?: { width: number; height: number };
+  /** Optional pictures under "The outcome" (files in public/images/projects, 1200:880). Without them grey placeholders show. */
+  outcomeImages?: string[];
 };
 
 // Selected projects. Each one gets a card on the home page and a detail page at /<slug>.
@@ -107,6 +109,11 @@ export const projects: Project[] = [
   },
   {
     slug: "w-mil",
+    outcomeImages: [
+      "/images/projects/wmil-outcome-1.jpg",
+      "/images/projects/wmil-outcome-2.jpg",
+      "/images/projects/wmil-outcome-3.jpg",
+    ],
     logo: { width: 1926, height: 506 },
     processImage: "/images/projects/w-mil-process.jpg",
     name: "W MIL!",

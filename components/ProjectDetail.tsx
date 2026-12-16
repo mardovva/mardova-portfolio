@@ -162,14 +162,30 @@ export function ProjectDetail({ project }: { project: Project }) {
           ))}
         </TextSection>
         <div className="flex flex-col gap-4 px-5 pt-[70px] md:px-8">
-          {[1, 2, 3].map((n) => (
-            <Reveal key={n} className="mx-auto w-full max-w-[1200px]">
-              <Placeholder
-                label={`${project.name} · image ${n}`}
-                className="aspect-[1200/880] min-h-[240px] rounded-[24px] bg-[#f6f6f6]"
-              />
-            </Reveal>
-          ))}
+          {[1, 2, 3].map((n) => {
+            const src = project.outcomeImages?.[n - 1];
+            return (
+              <Reveal key={n} className="mx-auto w-full max-w-[1200px]">
+                {src ? (
+                  <div className="relative aspect-[1200/880] overflow-hidden rounded-[24px] bg-[#f6f6f6]">
+                    <Image
+                      src={src}
+                      alt={`${project.name} outcome ${n}`}
+                      fill
+                      sizes="(min-width: 1264px) 1200px, 100vw"
+                      quality={85}
+                      className="object-cover"
+                    />
+                  </div>
+                ) : (
+                  <Placeholder
+                    label={`${project.name} · image ${n}`}
+                    className="aspect-[1200/880] min-h-[240px] rounded-[24px] bg-[#f6f6f6]"
+                  />
+                )}
+              </Reveal>
+            );
+          })}
         </div>
 
         {/* Next project */}
