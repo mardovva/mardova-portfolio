@@ -38,8 +38,8 @@ export type Project = {
   outcome?: string[];
   /** Optional logo shown in place of the name text at the top of the detail page (public/images/projects/<slug>-logo.png). */
   logo?: { width: number; height: number };
-  /** Optional pictures under "The outcome" (files in public/images/projects, 1200:880). Without them grey placeholders show. */
-  outcomeImages?: string[];
+  /** Optional pictures under "The outcome" (files in public/images/projects, 1200:880), one per slot; null or a missing slot shows a grey placeholder. */
+  outcomeImages?: (string | null)[];
 };
 
 // Selected projects. Each one gets a card on the home page and a detail page at /<slug>.
@@ -47,6 +47,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "satwarta",
+    outcomeImages: [null, "/images/projects/satwarta-outcome-2.jpg", null],
     logo: { width: 1528, height: 252 },
     name: "Satwarta",
     description: "AI-based wildlife identification and rescue platform for animals affected by wildfires.",
