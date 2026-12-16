@@ -250,6 +250,12 @@ export const groups: Group[] = [
     label: "Leadership & Organizations",
     rows: [
       {
+        period: "2026 – Present",
+        title: "IEEE Student Branch, Manager of Research and Publication.",
+        logo: "/images/orgs/ieee-sb-unpad.png",
+        place: "Universitas Padjadjaran",
+      },
+      {
         period: "2026",
         title: "Energy Village SRE, Vice Head of Events Division.",
         logo: "/images/orgs/energy-village.png",
