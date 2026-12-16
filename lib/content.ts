@@ -137,6 +137,11 @@ export const projects: Project[] = [
   },
   {
     slug: "skinning",
+    outcomeImages: [
+      "/images/projects/skinning-outcome-1.jpg",
+      "/images/projects/skinning-outcome-2.jpg",
+      "/images/projects/skinning-outcome-3.jpg",
+    ],
     logo: { width: 1241, height: 316 },
     processImage: "/images/projects/skinning-process.jpg",
     name: "Skinning",
