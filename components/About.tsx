@@ -38,6 +38,7 @@ function TimelineRow({ row, withLogos = false }: { row: Row; withLogos?: boolean
             width={56}
             height={32}
             unoptimized
+            style={row.logoScale ? { transform: `scale(${row.logoScale})`, transformOrigin: "left center" } : undefined}
             className="float-left mr-3 h-8 w-11 shrink-0 object-contain object-left md:float-none md:mr-0 md:w-14"
           />
         ) : null}

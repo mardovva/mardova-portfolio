@@ -177,6 +177,8 @@ export type Row = {
   description?: string;
   /** Logo of the organization, shown to the left of the title (a path under /public). */
   logo?: string;
+  /** Optional scale (0-1) for a logo that looks larger than the others, e.g. one with no empty margin. */
+  logoScale?: number;
 };
 
 export type Group = { label: string; rows: Row[] };
@@ -189,6 +191,7 @@ export const groups: Group[] = [
         period: "2026 – Present",
         title: "Metaforma Consultans, Digitalization Initiative.",
         logo: "/images/orgs/metaforma-consultans.png",
+        logoScale: 0.7,
         place: "Remote, Bandung, Indonesia",
         description:
           "Build the company profile website for a multidisciplinary consulting firm with Next.js, React, TypeScript, Tailwind CSS, and Motion animations, exported as a static site. Set up the custom domain and hosting on Cloudflare Pages and optimized the site for Google Search.",
