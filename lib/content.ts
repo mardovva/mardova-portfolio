@@ -120,7 +120,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "w-mil",
+    slug: "wmil",
     ai: "Natural Language Processing",
     aiConcept: true,
     outcomeImages: [
@@ -129,7 +129,7 @@ export const projects: Project[] = [
       "/images/projects/wmil-outcome-3.jpg",
     ],
     logo: { width: 1926, height: 506 },
-    processImage: "/images/projects/w-mil-process.jpg",
+    processImage: "/images/projects/wmil-process.jpg",
     name: "W MIL!",
     description: "Figma prototype that flags hate speech and misinformation before a message is sent.",
     headline:
