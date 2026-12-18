@@ -9,7 +9,6 @@ import { hero } from "@/lib/content";
 // after the other, and the logos pop in one by one between the headline and the paragraphs.
 const FIRST_DELAY = 0.2; // the first line starts this long after page load
 const LINE_STEP = 0.08; // gap between the start of two lines
-const LOGO_POP = 0.3; // one logo popping in (see HeroLogos)
 
 /** One line of text that fades in at `delay`. */
 function FadeLine({ children, delay, className }: { children: string; delay: number; className?: string }) {
@@ -36,8 +35,9 @@ export function Hero() {
   let cursor = FIRST_DELAY;
   const titleDelays = titleLines.map(() => (cursor += LINE_STEP) - LINE_STEP);
   const logosDelay = cursor;
-  cursor += LOGO_COUNT * LOGO_STAGGER + LOGO_POP * 0.5;
+  cursor += LOGO_COUNT * LOGO_STAGGER + 0.15; // the paragraphs start while the last logos settle
   const paragraphDelays = hero.paragraphs.map((p) => p.split("\n").map(() => (cursor += LINE_STEP) - LINE_STEP));
+
   return (
     <section id="top" className="mx-5 pb-[120px] md:px-8">
       <div className="grid grid-cols-1 md:grid-cols-[588fr_748fr]">

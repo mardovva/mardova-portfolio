@@ -5,9 +5,9 @@ import "./globals.css";
 import { ScrollTopAfterLogo } from "@/components/LogoLink";
 
 export const metadata: Metadata = {
-  title: "Mardova | Full-Stack Developer",
+  title: "Mardova | AI & Big Data and Technological Literacy",
   description:
-    "Portfolio of Mardova, a full-stack developer and Computer Science student building web platforms with AI features.",
+    "Portfolio of Mardova, a Computer Science student working on AI, big data, and technological literacy, building platforms with AI features.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

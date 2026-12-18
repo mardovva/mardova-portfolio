@@ -22,7 +22,7 @@ if (fs.existsSync(LOGO_DIR)) {
   }
 }
 
-export function logoSlug(skill: string): string {
+function logoSlug(skill: string): string {
   return skill
     .split("(")[0]
     .toLowerCase()
