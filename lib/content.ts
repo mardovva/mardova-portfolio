@@ -14,7 +14,7 @@ export const hero = {
   // One line per row of the headline.
   title: "AI & Big Data\nand Technological\nLiteracy",
   paragraphs: [
-    "Building AI platforms to solve real-world problems.\nManager of Research and Publication at IEEE Student Branch",
+    "Building AI platforms to solve real-world problems.\nManager of Research and Publication at IEEE Student Branch.",
   ],
 };
 
@@ -181,6 +181,26 @@ export const about = {
     "I'm Mardova, a Computer Science student at Universitas Padjadjaran who works on AI, big data, and technological literacy and builds platforms with AI features. I have led teams of 3 and 5 members at the UNESCO Global Youth Hackathon 2026, IYREF Hackathon, and Hackvidia Arkavidia 11.0, won awards in international and national competitions, and work remotely for two companies. Based in Bandung, West Java, Indonesia (GMT +7), and available for remote contract work!",
 };
 
+// Courses listed under "Computer Science & Math" in the skills. Ordered by how important they are on the tech side: programming core, data and platforms,
+// systems, then the math behind AI, then the rest.
+const coursework = [
+  "Algorithms and Programming",
+  "Data Structures",
+  "Object-Oriented Programming",
+  "Database Systems I & II",
+  "Web Programming",
+  "Operating Systems",
+  "Architecture and Computer Organization",
+  "Linear Algebra",
+  "Calculus I & II",
+  "Statistics",
+  "Numerical Methods",
+  "Discrete Mathematics",
+  "Logic in Computer Science",
+  "Informatics Physics",
+  "Entrepreneurship",
+];
+
 export type Row = {
   period: string;
   title: string;
@@ -225,7 +245,7 @@ export const groups: Group[] = [
         logo: "/images/orgs/universitas-padjadjaran.svg",
         place: "Sumedang, Indonesia",
         description:
-          "Coursework includes Algorithms and Programming, Data Structures, Operating Systems, Database Systems I & II, Linear Algebra, Numerical Methods, Discrete Mathematics, Web Programming, Object-Oriented Programming, and Computer Organization and Architecture.",
+          "2nd-year student",
       },
       {
         period: "Jul 2022 – May 2025",
@@ -361,7 +381,7 @@ export const groups: Group[] = [
         period: "Computer Science & Math",
         title: "",
         description:
-          "Data Structures & Algorithms, Object-Oriented Programming, Operating Systems, Computer Architecture, Discrete Mathematics, Numerical Methods, Linear Algebra, Calculus, Statistics",
+          coursework.join(", "),
       },
       {
         period: "Languages",
