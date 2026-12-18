@@ -45,27 +45,38 @@ export function Nav({ back = false }: { back?: boolean }) {
               Contact
             </Link>
             {/* pt-3 keeps the pointer inside the group while it moves from the button to the icons. */}
-            <ul className="pointer-events-none invisible absolute right-0 top-full flex gap-2 pt-3 group-has-[:focus-visible]:pointer-events-auto group-has-[:focus-visible]:visible group-hover:pointer-events-auto group-hover:visible [@media(hover:none)]:hidden">
-              {contacts.map((c, i) => (
-                <li
-                  key={c.label}
-                  className="scale-50 opacity-0 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-has-[:focus-visible]:scale-100 group-has-[:focus-visible]:opacity-100 group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none"
-                  style={{ transitionDelay: `${i * 40}ms` }}
-                >
-                  <a
-                    href={c.href}
-                    aria-label={c.label}
-                    title={c.label}
-                    className="grid size-11 place-items-center rounded-full border-2 border-white bg-ink text-white shadow-[0_6px_16px_rgba(0,0,0,0.2)] outline-none transition-colors duration-200 hover:bg-[#333] focus-visible:bg-[#333] focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
-                    {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            <div className="pointer-events-none invisible absolute right-0 top-full pt-3 group-has-[:focus-visible]:pointer-events-auto group-has-[:focus-visible]:visible group-hover:pointer-events-auto group-hover:visible max-md:hidden">
+              <ul className="flex h-11 items-center gap-1 rounded-full bg-white px-2 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.12)] ring-1 ring-ink/5 transition-opacity duration-200 group-has-[:focus-visible]:opacity-100 group-hover:opacity-100 motion-reduce:transition-none">
+                {contacts.map((c, i) => (
+                  <li
+                    key={c.label}
+                    className="scale-50 opacity-0 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-has-[:focus-visible]:scale-100 group-has-[:focus-visible]:opacity-100 group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none"
+                    style={{ transitionDelay: `${i * 40}ms` }}
                   >
-                    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 fill-current">
-                      <path d={c.icon} />
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
+                    <a
+                      href={c.href}
+                      aria-label={c.label}
+                      title={c.label}
+                      className="grid size-9 place-items-center rounded-full text-ink/60 outline-none transition-colors duration-200 hover:bg-ink/5 hover:text-ink focus-visible:bg-ink/5 focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-ink"
+                      {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        className="size-[22px] fill-none stroke-current"
+                        strokeWidth="1.75"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        {c.line.map((d) => (
+                          <path key={d} d={d} />
+                        ))}
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

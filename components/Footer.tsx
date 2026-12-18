@@ -5,7 +5,7 @@ import { site } from "@/lib/content";
 // Icon-only pill. The label sits in a grid cell that animates from 0fr to 1fr, so it
 // slides open on hover or keyboard focus. Touch screens have no hover, so they always show it.
 const pill =
-  "group inline-flex h-11 items-center rounded-full bg-ink px-[10px] text-[16px] font-semibold uppercase leading-[19px] text-white outline-none transition-colors duration-200 hover:bg-[#333] focus-visible:bg-[#333] focus-visible:ring-2 focus-visible:ring-contrib-3 focus-visible:ring-offset-2";
+  "group inline-flex h-11 items-center rounded-full bg-white px-[10px] text-[16px] font-semibold uppercase leading-[19px] text-ink/60 shadow-[0_8px_24px_rgba(0,0,0,0.12)] outline-none ring-1 ring-ink/5 transition-colors duration-200 hover:text-ink focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-ink";
 
 const reveal =
   "grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr] [@media(hover:none)]:grid-cols-[1fr] motion-reduce:transition-none";
@@ -28,8 +28,17 @@ export function Footer() {
                 className={pill}
                 {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 shrink-0 fill-current">
-                  <path d={c.icon} />
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className="size-6 shrink-0 fill-none stroke-current"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  {c.line.map((d) => (
+                    <path key={d} d={d} />
+                  ))}
                 </svg>
                 <span className={reveal}>
                   <span className="min-w-0 overflow-hidden">
