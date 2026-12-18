@@ -24,9 +24,9 @@ function Placeholder({ label, className = "" }: { label: string; className?: str
   );
 }
 
-function Detail({ label, value }: { label: string; value: string }) {
+function Detail({ label, value, className = "" }: { label: string; value: string; className?: string }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className={`flex flex-col gap-1 ${className}`}>
       <p className="text-[16px] font-semibold leading-[19px] text-muted">{label}</p>
       <p className="text-[20px] font-medium leading-6 text-ink">{value}</p>
     </div>
@@ -89,6 +89,11 @@ export function ProjectDetail({ project }: { project: Project }) {
               <div className="flex flex-col gap-12 pt-6 md:pt-[88px]">
                 <p className={`${h4} md:max-w-[739px]`}>{project.headline}</p>
                 <div className="flex flex-wrap gap-x-12 gap-y-4">
+                  <Detail
+                    label={project.aiConcept ? "AI Technology (concept)" : "AI Technology"}
+                    value={project.ai}
+                    className="max-w-[260px]"
+                  />
                   <Detail label="Role" value={project.role} />
                   <Detail label="Timeline" value={project.timeline} />
                 </div>

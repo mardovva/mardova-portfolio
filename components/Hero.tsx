@@ -1,61 +1,28 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
-import { HeroOrnaments } from "./HeroOrnaments";
-import { SplitChars } from "./SplitChars";
+import { motion } from "motion/react";
+import { HeroLogos, LOGO_COUNT, LOGO_STAGGER } from "./HeroLogos";
 import { hero } from "@/lib/content";
 
-// Timing of the hero text animation, in seconds.
-const CHAR_FADE = 0.6; // one character fading in (see SplitChars)
-const CHAR_STAGGER = 0.009; // gap between two characters
-const FIRST_DELAY = 0.35; // first line starts this long after page load
-const SWEEP_LEAD = 0.12; // highlight starts this long after the last character starts
-const SWEEP_DURATION = 0.4;
-const PARAGRAPH_STAGGER = 0.15; // gap between paragraphs / lines
-const NEXT_TEXT_OVERLAP = 0.15; // next text starts this long before the highlight ends
-const LINE_GAP = 0.15; // the next line starts this long after the last character of the line before it has started
+// Timing of the hero animation, in seconds: every line fades in (and rises a little) one
+// after the other, and the logos pop in one by one between the headline and the paragraphs.
+const FIRST_DELAY = 0.2; // the first line starts this long after page load
+const LINE_STEP = 0.08; // gap between the start of two lines
+const LOGO_POP = 0.3; // one logo popping in (see HeroLogos)
 
-/** Seconds from page load until the highlight on `text` has finished. */
-function highlightEnd(text: string, delay: number, stagger: number) {
-  return delay + Array.from(text).length * stagger + SWEEP_LEAD + SWEEP_DURATION;
-}
-
-/**
- * Types the line in, then sweeps a black highlight over it (left to right)
- * once all characters are visible. The highlight is a second copy of the text
- * (white on black) revealed with a clip-path, so the text never goes invisible.
- */
-function HighlightedLine({ text, delay, stagger }: { text: string; delay: number; stagger: number }) {
-  const reduce = useReducedMotion();
-  const sweepDelay = delay + Array.from(text).length * stagger + SWEEP_LEAD;
-
+/** One line of text that fades in at `delay`. */
+function FadeLine({ children, delay, className }: { children: string; delay: number; className?: string }) {
   return (
-    <span className="relative inline-block max-w-full align-top [text-wrap:balance]">
-      <SplitChars text={text} delay={delay} stagger={stagger} duration={CHAR_FADE} />
-      <motion.span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 select-none bg-ink text-white"
-        initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-        animate={{ clipPath: "inset(0 0% 0 0)" }}
-        transition={{ delay: sweepDelay, duration: SWEEP_DURATION, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {text}
-      </motion.span>
-    </span>
+    <motion.span
+      className={className}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.span>
   );
-}
-
-/**
- * Start time of line `index` of a paragraph. The first line starts at `start`; every
- * following line starts LINE_GAP after the last character of the line before it has started.
- */
-function lineDelay(lines: string[], index: number, start: number) {
-  let delay = start;
-  for (let l = 1; l <= index; l++) {
-    delay += Array.from(lines[l - 1]).length * CHAR_STAGGER + LINE_GAP;
-  }
-  return delay;
 }
 
 // A paragraph with a line break must stay one line per row on desktop; the font
@@ -64,24 +31,13 @@ const NO_WRAP_LINE =
   "block md:whitespace-nowrap md:text-[min(20px,calc((min(100vw,1440px)_-_104px)_*_0.0172))]";
 
 export function Hero() {
-  // Every paragraph after the first starts once the highlight on the first
-  // paragraph (its last line) is almost finished.
-  const firstLines = hero.paragraphs[0].split("\n");
-  const lastIndex = firstLines.length - 1;
-  const afterHighlight =
-    highlightEnd(firstLines[lastIndex], FIRST_DELAY + lastIndex * PARAGRAPH_STAGGER, CHAR_STAGGER) -
-    NEXT_TEXT_OVERLAP;
-
-  // When the last text has finished appearing; the logo ornaments pop in after that.
-  let textEnd = highlightEnd(firstLines[lastIndex], FIRST_DELAY + lastIndex * PARAGRAPH_STAGGER, CHAR_STAGGER);
-  hero.paragraphs.forEach((p, i) => {
-    if (i === 0) return;
-    const lines = p.split("\n");
-    const last = lines.length - 1;
-    const start = lineDelay(lines, last, afterHighlight + (i - 1) * PARAGRAPH_STAGGER);
-    textEnd = Math.max(textEnd, start + Array.from(lines[last]).length * CHAR_STAGGER + CHAR_FADE);
-  });
-
+  const titleLines = hero.title.split("\n");
+  // Start time of every line, in reading order: headline lines, the logos, then the paragraph lines.
+  let cursor = FIRST_DELAY;
+  const titleDelays = titleLines.map(() => (cursor += LINE_STEP) - LINE_STEP);
+  const logosDelay = cursor;
+  cursor += LOGO_COUNT * LOGO_STAGGER + LOGO_POP * 0.5;
+  const paragraphDelays = hero.paragraphs.map((p) => p.split("\n").map(() => (cursor += LINE_STEP) - LINE_STEP));
   return (
     <section id="top" className="mx-5 pb-[120px] md:px-8">
       <div className="grid grid-cols-1 md:grid-cols-[588fr_748fr]">
@@ -111,35 +67,21 @@ export function Hero() {
         </div>
 
         <div className="flex flex-col gap-12 pt-10 md:pt-20">
-          <div className="relative">
-            <h1 className="relative font-tight text-[clamp(56px,8.82vw,127px)] font-medium leading-none tracking-[-0.03em] text-ink">
-              <SplitChars text={hero.title} delay={0.05} stagger={0.02} duration={0.5} />
-            </h1>
-            <HeroOrnaments delay={textEnd + 0.1} />
-          </div>
+          <h1 className="font-tight text-[clamp(40px,6.4vw,92px)] font-medium leading-none tracking-[-0.03em] text-ink">
+            {titleLines.map((line, l) => (
+              <FadeLine key={l} delay={titleDelays[l]} className="block whitespace-nowrap">
+                {line}
+              </FadeLine>
+            ))}
+          </h1>
           <div className="flex max-w-[560px] flex-col gap-6 text-[20px] font-medium leading-6 text-ink">
+            <HeroLogos delay={logosDelay} />
             {hero.paragraphs.map((p, i) => (
               <p key={i}>
                 {p.split("\n").map((line, l) => (
-                  <span
-                    key={l}
-                    className={p.includes("\n") ? NO_WRAP_LINE : "block"}
-                  >
-                    {i === 0 ? (
-                      <HighlightedLine
-                        text={line}
-                        delay={FIRST_DELAY + l * PARAGRAPH_STAGGER}
-                        stagger={CHAR_STAGGER}
-                      />
-                    ) : (
-                      <SplitChars
-                        text={line}
-                        delay={lineDelay(p.split("\n"), l, afterHighlight + (i - 1) * PARAGRAPH_STAGGER)}
-                        stagger={CHAR_STAGGER}
-                        duration={CHAR_FADE}
-                      />
-                    )}
-                  </span>
+                  <FadeLine key={l} delay={paragraphDelays[i][l]} className={p.includes("\n") ? NO_WRAP_LINE : "block"}>
+                    {line}
+                  </FadeLine>
                 ))}
               </p>
             ))}

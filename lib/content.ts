@@ -11,10 +11,10 @@ export const site = {
 };
 
 export const hero = {
-  title: "Full-Stack Developer",
+  // One line per row of the headline.
+  title: "AI & Big Data\nand Technological\nLiteracy",
   paragraphs: [
-    "Computer Science @ Universitas Padjadjaran",
-    "Technology changed my life for the better.\nNow, I’m here to pass that on and make things easier for you, too <3",
+    "Technology changed my life for the better.\nNow, I’m here to pass that on and make things easier for you, too!",
   ],
 };
 
@@ -25,6 +25,10 @@ export type Project = {
   description: string;
   /** One-liner shown at the top of the detail page. */
   headline: string;
+  /** Type of AI technology the project uses, shown before Role on the detail page. */
+  ai: string;
+  /** The AI part is a design (for example in a Figma prototype), not built yet: the label reads "AI Technology (concept)". */
+  aiConcept?: boolean;
   role: string;
   timeline: string;
   /** Optional links shown at the end of "The outcome", as clickable text (never the raw address). */
@@ -47,6 +51,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "satwarta",
+    ai: "Computer Vision & LLM",
     outcomeImages: [
       "/images/projects/satwarta-outcome-1.jpg",
       "/images/projects/satwarta-outcome-2.jpg",
@@ -73,6 +78,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sunlitmap",
+    ai: "LLM Recommendation",
     logo: { width: 1269, height: 247 },
     name: "SunlitMap",
     description: "AI-based solar energy feasibility platform with map drawing and PDF reports.",
@@ -93,6 +99,7 @@ export const projects: Project[] = [
   },
   {
     slug: "eyevoice",
+    ai: "Computer Vision & Machine Learning",
     logo: { width: 1274, height: 203 },
     processImage: "/images/projects/eyevoice-process.jpg",
     name: "EyeVoice",
@@ -114,6 +121,8 @@ export const projects: Project[] = [
   },
   {
     slug: "w-mil",
+    ai: "Natural Language Processing",
+    aiConcept: true,
     outcomeImages: [
       "/images/projects/wmil-outcome-1.jpg",
       "/images/projects/wmil-outcome-2.jpg",
@@ -142,6 +151,8 @@ export const projects: Project[] = [
   },
   {
     slug: "skinning",
+    ai: "Computer Vision & Recommendation",
+    aiConcept: true,
     outcomeImages: [
       "/images/projects/skinning-outcome-1.jpg",
       "/images/projects/skinning-outcome-2.jpg",
