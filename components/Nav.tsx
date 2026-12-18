@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LogoLink } from "./LogoLink";
 import { NavLogo } from "./NavLogo";
+import { contacts } from "@/lib/contacts";
 import { site } from "@/lib/content";
 
 function BackIcon() {
@@ -35,12 +36,37 @@ export function Nav({ back = false }: { back?: boolean }) {
             <Link href="/#work">Work</Link>
             <Link href="/#about">About</Link>
           </nav>
-          <Link
-            href="/#contact"
-            className="inline-flex h-11 items-center rounded-full bg-ink px-6 text-[16px] font-semibold uppercase leading-[19px] text-white transition-colors duration-200 hover:bg-[#333] max-md:px-4 max-md:text-[12px]"
-          >
-            Contact
-          </Link>
+          {/* Hovering (or keyboard-focusing) the button pops the contact icons open below it. */}
+          <div className="group relative">
+            <Link
+              href="/#contact"
+              className="inline-flex h-11 items-center rounded-full bg-ink px-6 text-[16px] font-semibold uppercase leading-[19px] text-white transition-colors duration-200 hover:bg-[#333] max-md:px-4 max-md:text-[12px]"
+            >
+              Contact
+            </Link>
+            {/* pt-3 keeps the pointer inside the group while it moves from the button to the icons. */}
+            <ul className="pointer-events-none invisible absolute right-0 top-full flex gap-2 pt-3 group-has-[:focus-visible]:pointer-events-auto group-has-[:focus-visible]:visible group-hover:pointer-events-auto group-hover:visible [@media(hover:none)]:hidden">
+              {contacts.map((c, i) => (
+                <li
+                  key={c.label}
+                  className="scale-50 opacity-0 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-has-[:focus-visible]:scale-100 group-has-[:focus-visible]:opacity-100 group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none"
+                  style={{ transitionDelay: `${i * 40}ms` }}
+                >
+                  <a
+                    href={c.href}
+                    aria-label={c.label}
+                    title={c.label}
+                    className="grid size-11 place-items-center rounded-full border-2 border-white bg-ink text-white shadow-[0_6px_16px_rgba(0,0,0,0.2)] outline-none transition-colors duration-200 hover:bg-[#333] focus-visible:bg-[#333] focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+                    {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 fill-current">
+                      <path d={c.icon} />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </header>
