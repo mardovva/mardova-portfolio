@@ -14,7 +14,7 @@ export const hero = {
   // One line per row of the headline.
   title: "AI & Big Data\nand Technological\nLiteracy",
   paragraphs: [
-    "Technology changed my life for the better.\nNow, I’m here to pass that on and make things easier for you, too!",
+    "Building AI platforms to solve real-world problems.\nManager of Research and Publication at IEEE Student Branch",
   ],
 };
 
