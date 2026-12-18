@@ -15,7 +15,7 @@ const NAV_HEIGHT = 76; // px, the sticky navbar covers this much of the viewport
  * under the navbar, or on any other page). The photo appears with the same
  * spin as the hero photo, and the name slides right to make room.
  */
-export function NavLogo({ name }: { name: string }) {
+export function NavLogo({ name, hideNameOnPhone = false }: { name: string; hideNameOnPhone?: boolean }) {
   const pathname = usePathname();
   const reduce = useReducedMotion();
   const [showAvatar, setShowAvatar] = useState(false);
@@ -77,7 +77,7 @@ export function NavLogo({ name }: { name: string }) {
           </motion.span>
         )}
       </AnimatePresence>
-      <span>{name}</span>
+      <span className={hideNameOnPhone ? "max-[420px]:hidden" : undefined}>{name}</span>
     </span>
   );
 }

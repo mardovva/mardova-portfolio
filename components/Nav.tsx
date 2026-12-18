@@ -27,11 +27,11 @@ export function Nav({ back = false }: { back?: boolean }) {
             </Link>
           ) : null}
           <LogoLink className="text-[16px] font-semibold uppercase leading-[19px] text-ink">
-            <NavLogo name={site.name} />
+            <NavLogo name={site.name} hideNameOnPhone={back} />
           </LogoLink>
         </div>
-        <div className="flex items-center gap-8">
-          <nav className="nav-links hidden gap-8 text-[16px] font-semibold uppercase leading-[19px] text-ink md:flex">
+        <div className="flex items-center gap-3 md:gap-8">
+          <nav className="nav-links flex gap-3 text-[12px] font-semibold uppercase leading-[19px] text-ink md:gap-8 md:text-[16px]">
             <Link href="/#work">Work</Link>
             <Link href="/#about">About</Link>
           </nav>
