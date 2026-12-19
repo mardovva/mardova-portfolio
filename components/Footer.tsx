@@ -17,8 +17,8 @@ export function Footer() {
   return (
     <footer id="contact" className="mx-5 pb-10 pt-[115px] md:mx-8">
       <Reveal className="flex flex-col items-center gap-9">
-        <h2 className="max-w-[1000px] text-center font-tight text-[clamp(56px,8.82vw,127px)] font-medium leading-none tracking-[-0.03em] text-ink">
-          Meet me in your thumb
+        <h2 className="max-w-[1000px] text-balance text-center font-tight text-[clamp(56px,8.82vw,127px)] font-medium leading-none tracking-[-0.03em] text-ink">
+          Don&rsquo;t be a stranger, say hi.
         </h2>
         <ul className="flex max-w-[1000px] flex-wrap items-center justify-center gap-3">
           {contacts.map((c) => (
