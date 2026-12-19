@@ -18,6 +18,8 @@ export const hero = {
   ],
 };
 
+export type OutcomeMedia = string | { video: string; poster: string };
+
 export type Project = {
   slug: string;
   name: string;
@@ -42,8 +44,12 @@ export type Project = {
   outcome?: string[];
   /** Optional logo shown in place of the name text at the top of the detail page (public/images/projects/<slug>-logo.png). */
   logo?: { width: number; height: number };
-  /** Optional pictures under "The outcome" (files in public/images/projects, 1200:880), one per slot; null or a missing slot shows a grey placeholder. */
-  outcomeImages?: (string | null)[];
+  /**
+   * Optional pictures or videos under "The outcome", one per slot; null or a missing slot shows a grey placeholder.
+   * A picture is a file in public/images/projects (1200:880). A video is a phone-shaped clip in public/videos plus
+   * a poster picture, shown centred in the same frame.
+   */
+  outcomeMedia?: (OutcomeMedia | null)[];
 };
 
 // Selected projects. Each one gets a card on the home page and a detail page at /<slug>.
@@ -52,7 +58,7 @@ export const projects: Project[] = [
   {
     slug: "satwarta",
     ai: "Computer Vision & LLM",
-    outcomeImages: [
+    outcomeMedia: [
       "/images/projects/satwarta-outcome-1.jpg",
       "/images/projects/satwarta-outcome-2.jpg",
       "/images/projects/satwarta-outcome-3.jpg",
@@ -123,7 +129,7 @@ export const projects: Project[] = [
     slug: "wmil",
     ai: "Natural Language Processing",
     aiConcept: true,
-    outcomeImages: [
+    outcomeMedia: [
       "/images/projects/wmil-outcome-1.jpg",
       "/images/projects/wmil-outcome-2.jpg",
       "/images/projects/wmil-outcome-3.jpg",
@@ -153,8 +159,8 @@ export const projects: Project[] = [
     slug: "skinning",
     ai: "Computer Vision & Recommendation",
     aiConcept: true,
-    outcomeImages: [
-      "/images/projects/skinning-outcome-1.jpg",
+    outcomeMedia: [
+      { video: "/videos/skinning-outcome-1.mp4", poster: "/images/projects/skinning-outcome-1-poster.jpg" },
       "/images/projects/skinning-outcome-2.jpg",
       "/images/projects/skinning-outcome-3.jpg",
     ],

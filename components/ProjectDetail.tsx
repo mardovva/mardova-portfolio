@@ -3,6 +3,7 @@ import { LogoList } from "./LogoList";
 import { NextProject } from "./NextProject";
 import { PageEnter } from "./PageEnter";
 import { Reveal } from "./Reveal";
+import { OutcomeVideo } from "./OutcomeVideo";
 import { SplitChars } from "./SplitChars";
 import { projects, type Project } from "@/lib/content";
 
@@ -168,19 +169,26 @@ export function ProjectDetail({ project }: { project: Project }) {
         </TextSection>
         <div className="flex flex-col gap-4 px-5 pt-[70px] md:px-8">
           {[1, 2, 3].map((n) => {
-            const src = project.outcomeImages?.[n - 1];
+            const media = project.outcomeMedia?.[n - 1];
             return (
               <Reveal key={n} className="mx-auto w-full max-w-[1200px]">
-                {src ? (
+                {typeof media === "string" ? (
                   <div className="relative aspect-[1200/880] overflow-hidden rounded-[24px] bg-[#f6f6f6]">
                     <Image
-                      src={src}
+                      src={media}
                       alt={`${project.name} outcome ${n}`}
                       fill
                       sizes="(min-width: 1264px) 1200px, 100vw"
                       quality={85}
                       className="object-cover"
                     />
+                  </div>
+                ) : media ? (
+                  // A phone-shaped video is centred in the same frame. The frame never gets taller than the screen
+                  // (minus the navbar and some air), so the whole video can be seen at once without scrolling.
+                  // On phones the frame gets a fixed height instead, so the video stays large enough to read.
+                  <div className="flex h-[min(520px,calc(100svh-160px))] items-center justify-center overflow-hidden rounded-[24px] bg-[#f6f6f6] py-6 md:aspect-[1200/880] md:h-auto md:w-full md:max-h-[calc(100svh-160px)]">
+                    <OutcomeVideo src={media.video} poster={media.poster} label={`${project.name} outcome ${n}`} />
                   </div>
                 ) : (
                   <Placeholder
