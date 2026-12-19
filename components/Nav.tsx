@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { LogoLink } from "./LogoLink";
 import { NavLogo } from "./NavLogo";
 import { contacts } from "@/lib/contacts";
@@ -12,8 +16,64 @@ function BackIcon() {
   );
 }
 
+type Section = "work" | "about" | "contact" | null;
+
+/**
+ * Which part of the site is on screen, for the marker in the navbar. On a project page
+ * that is always "work" (projects belong to it); on the home page it follows the scroll:
+ * the section that crosses a line a bit below the navbar, or "contact" at the very bottom.
+ */
+function useActiveSection(): Section {
+  const pathname = usePathname();
+  const [active, setActive] = useState<Section>(null);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = 76 + window.innerHeight * 0.2;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let next: Section = null;
+      for (const id of ["work", "about", "contact"] as const) {
+        const rect = document.getElementById(id)?.getBoundingClientRect();
+        if (rect && rect.top <= line && rect.bottom > line) next = id;
+      }
+      setActive(atBottom ? "contact" : next);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+
+  return pathname === "/" ? active : "work";
+}
+
+/** A navbar link with an underline that slides in while its section is the active one. */
+function NavLink({ href, active, children }: { href: string; active: boolean; children: string }) {
+  return (
+    <Link href={href} aria-current={active ? "location" : undefined} className="relative">
+      {children}
+      <span
+        aria-hidden="true"
+        className={`absolute -bottom-1 left-0 h-[2px] w-full origin-left bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${active ? "scale-x-100" : "scale-x-0"}`}
+      />
+    </Link>
+  );
+}
+
 /** `back`: on a project page, show a button that returns to the Work section of the home page. */
 export function Nav({ back = false }: { back?: boolean }) {
+  const active = useActiveSection();
+
   return (
     <header className="sticky top-0 z-50 h-[76px] bg-white/80 backdrop-blur-[15px]">
       <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between px-5 md:px-8 desk:px-[51px]">
@@ -33,14 +93,19 @@ export function Nav({ back = false }: { back?: boolean }) {
         </div>
         <div className="flex items-center gap-3 md:gap-8">
           <nav className="nav-links flex gap-3 text-[12px] font-semibold uppercase leading-[19px] text-ink md:gap-8 md:text-[16px]">
-            <Link href="/#work">Work</Link>
-            <Link href="/#about">About</Link>
+            <NavLink href="/#work" active={active === "work"}>
+              Work
+            </NavLink>
+            <NavLink href="/#about" active={active === "about"}>
+              About
+            </NavLink>
           </nav>
           {/* Hovering (or keyboard-focusing) the button pops the contact icons open below it. */}
           <div className="group relative">
             <Link
               href="/#contact"
-              className="inline-flex h-11 items-center rounded-full bg-ink px-6 text-[16px] font-semibold uppercase leading-[19px] text-white transition-colors duration-200 hover:bg-[#333] max-md:px-4 max-md:text-[12px]"
+              aria-current={active === "contact" ? "location" : undefined}
+              className={`inline-flex h-11 items-center rounded-full bg-ink px-6 text-[16px] font-semibold uppercase leading-[19px] text-white transition-colors duration-200 hover:bg-[#333] max-md:px-4 max-md:text-[12px] ${active === "contact" ? "ring-2 ring-ink ring-offset-2" : ""}`}
             >
               Contact
             </Link>
