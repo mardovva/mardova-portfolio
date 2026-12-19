@@ -5,10 +5,11 @@ import { motion, useReducedMotion } from "motion/react";
 
 /** Tools and languages shown as a row of logos under the headline. */
 const logos = [
-  { name: "Figma", src: "/images/logos/figma.svg" },
+  { name: "IEEE", src: "/images/logos/ieee.png" },
   { name: "Claude", src: "/images/logos/claude.svg" },
   { name: "ChatGPT", src: "/images/logos/chatgpt.svg" },
   { name: "Gemini", src: "/images/logos/gemini.svg" },
+  { name: "Figma", src: "/images/logos/figma.svg" },
   { name: "GitHub", src: "/images/logos/github.svg" },
   { name: "Indonesian", src: "/images/logos/indonesian.svg" },
   { name: "English", src: "/images/logos/english.svg" },
