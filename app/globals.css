@@ -10,11 +10,11 @@
   --color-placeholder: #e5e4df;
 
   /* Contribution graph, lightest (no activity) to darkest. */
-  --color-contrib-0: #fbe4ee;
-  --color-contrib-1: #f7b3d0;
-  --color-contrib-2: #ee78ab;
-  --color-contrib-3: #e0307f;
-  --color-contrib-4: #a8105a;
+  --color-contrib-0: #ececec;
+  --color-contrib-1: #c4c4c4;
+  --color-contrib-2: #8a8a8a;
+  --color-contrib-3: #4a4a4a;
+  --color-contrib-4: #0e0e0e;
 
   /* Framer "Desktop" breakpoint of the reference. */
   --breakpoint-desk: 75rem;
