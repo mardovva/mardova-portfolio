@@ -1,3 +1,4 @@
+import { ContactIcon } from "./ContactIcon";
 import { Reveal } from "./Reveal";
 import { contacts } from "@/lib/contacts";
 import { site } from "@/lib/content";
@@ -28,18 +29,7 @@ export function Footer() {
                 className={pill}
                 {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  className="size-6 shrink-0 fill-none stroke-current"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  {c.line.map((d) => (
-                    <path key={d} d={d} />
-                  ))}
-                </svg>
+                <ContactIcon paths={c.line} online={c.online} className="size-6" />
                 <span className={reveal}>
                   <span className="min-w-0 overflow-hidden">
                     <span className={revealText}>{c.label}</span>

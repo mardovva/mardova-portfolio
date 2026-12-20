@@ -21,10 +21,10 @@ const lineIcons = {
 };
 
 export const contacts = [
-  { label: site.whatsappDisplay, href: site.whatsappHref, external: true, line: lineIcons.chat },
-  { label: site.email, href: site.emailHref, external: false, line: lineIcons.mail },
-  { label: "LinkedIn", href: site.linkedinHref, external: true, line: lineIcons.linkedin },
-  { label: "GitHub", href: site.githubHref, external: true, line: lineIcons.github },
-  { label: site.timezone, href: site.mapsHref, external: true, line: lineIcons.pin },
+  { label: site.whatsappDisplay, href: site.whatsappHref, external: true, online: true, line: lineIcons.chat },
+  { label: site.email, href: site.emailHref, external: false, online: true, line: lineIcons.mail },
+  { label: "LinkedIn", href: site.linkedinHref, external: true, online: false, line: lineIcons.linkedin },
+  { label: "GitHub", href: site.githubHref, external: true, online: false, line: lineIcons.github },
+  { label: site.timezone, href: site.mapsHref, external: true, online: false, line: lineIcons.pin },
 ];
 
