@@ -56,7 +56,7 @@ export function Hero() {
             }}
           >
             <Image
-              src="/images/profile-v3.jpg"
+              src="/images/profile-v4.jpg"
               alt="Portrait of Mardova"
               width={800}
               height={800}

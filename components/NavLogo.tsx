@@ -67,7 +67,7 @@ export function NavLogo({ name, hideNameOnPhone = false }: { name: string; hideN
               }
             >
               <Image
-                src="/images/profile-v3.jpg"
+                src="/images/profile-v4.jpg"
                 alt=""
                 width={96}
                 height={96}
