@@ -226,7 +226,7 @@ export const groups: Group[] = [
     rows: [
       {
         period: "2026 – Present",
-        title: "Metaforma Consultans, Digitalization Initiative.",
+        title: "Metaforma Consultans, Web Developer.",
         logo: "/images/orgs/metaforma-consultans.png",
         logoScale: 0.7,
         place: "Remote, Bandung, Indonesia",
@@ -235,7 +235,7 @@ export const groups: Group[] = [
       },
       {
         period: "2025 – Present",
-        title: "Mardova Cipta Optima, Digitalization Initiative.",
+        title: "Mardova Cipta Optima, Social Media Manager.",
         logo: "/images/orgs/mardova-cipta-optima.png",
         place: "Remote, Bandung, Indonesia",
         description: "Plan, post, and manage content on the company's Instagram account since 2025.",
