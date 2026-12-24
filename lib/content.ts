@@ -255,7 +255,7 @@ export const groups: Group[] = [
       },
       {
         period: "Jul 2022 – May 2025",
-        title: "Madrasah Aliyah Swasta Zakaria, Science.",
+        title: "Madrasah Aliyah Swasta Zakaria, Math and Science.",
         logo: "/images/orgs/zakaria.png",
         place: "Bandung, Indonesia",
         description: "Graduated with a high score of 96.95/100.",
