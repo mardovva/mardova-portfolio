@@ -1,4 +1,3 @@
-import { Reveal } from "./Reveal";
 import { site } from "@/lib/content";
 
 type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
@@ -116,7 +115,7 @@ export async function Contributions() {
 
   return (
     <section id="contributions" className="mx-5 scroll-mt-[76px] pb-[120px] md:px-8">
-      <Reveal className="mx-auto flex max-w-[816px] flex-col gap-6">
+      <div className="mx-auto flex max-w-[816px] flex-col gap-6">
         <p className="text-[20px] leading-[26px] text-muted">
           <span className="text-ink">{total.toLocaleString("en-US")}</span> contributions in the last year
         </p>
@@ -144,7 +143,7 @@ export async function Contributions() {
             </div>
           ))}
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

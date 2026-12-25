@@ -126,7 +126,7 @@ export function Nav({ back = false }: { back?: boolean }) {
                       className="grid size-9 place-items-center rounded-full text-ink/60 outline-none transition-colors duration-200 hover:bg-ink/5 hover:text-ink focus-visible:bg-ink/5 focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-ink"
                       {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
-                      <ContactIcon paths={c.line} online={c.online} className="size-[22px]" />
+                      <ContactIcon paths={c.line} className="size-[22px]" />
                     </a>
                   </li>
                 ))}

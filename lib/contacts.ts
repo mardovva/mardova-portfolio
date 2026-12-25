@@ -20,11 +20,18 @@ const lineIcons = {
   ],
 };
 
-export const contacts = [
-  { label: site.whatsappDisplay, href: site.whatsappHref, external: true, online: true, line: lineIcons.chat },
-  { label: site.email, href: site.emailHref, external: false, online: true, line: lineIcons.mail },
-  { label: "LinkedIn", href: site.linkedinHref, external: true, online: false, line: lineIcons.linkedin },
-  { label: "GitHub", href: site.githubHref, external: true, online: false, line: lineIcons.github },
-  { label: site.timezone, href: site.mapsHref, external: true, online: false, line: lineIcons.pin },
+/** `cta`: contacts that get a big labelled button in the footer; every contact also has an icon in the bottom row. */
+export const contacts: {
+  label: string;
+  href: string;
+  external: boolean;
+  cta?: string;
+  line: string[];
+}[] = [
+  { label: site.whatsappDisplay, href: site.whatsappHref, external: true, line: lineIcons.chat },
+  { label: site.email, href: site.emailHref, external: false, cta: "Send me an email", line: lineIcons.mail },
+  { label: "LinkedIn", href: site.linkedinHref, external: true, cta: "Connect on LinkedIn", line: lineIcons.linkedin },
+  { label: "GitHub", href: site.githubHref, external: true, line: lineIcons.github },
+  { label: site.timezone, href: site.mapsHref, external: true, line: lineIcons.pin },
 ];
 

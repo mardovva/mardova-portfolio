@@ -1,48 +1,58 @@
 import { ContactIcon } from "./ContactIcon";
-import { Reveal } from "./Reveal";
 import { contacts } from "@/lib/contacts";
 import { site } from "@/lib/content";
 
-// Icon-only pill. The label sits in a grid cell that animates from 0fr to 1fr, so it
-// slides open on hover or keyboard focus. Touch screens have no hover, so they always show it.
-const pill =
-  "group inline-flex h-11 items-center rounded-full bg-white px-[10px] text-[16px] font-semibold uppercase leading-[19px] text-ink/60 shadow-[0_8px_24px_rgba(0,0,0,0.12)] outline-none ring-1 ring-ink/5 transition-colors duration-200 hover:text-ink focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-ink";
+const externalProps = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-const reveal =
-  "grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr] [@media(hover:none)]:grid-cols-[1fr] motion-reduce:transition-none";
-
-const revealText =
-  "block whitespace-nowrap pl-2 pr-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:delay-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none";
+const buttonBase =
+  "inline-flex h-11 items-center gap-2.5 rounded-full px-6 text-[16px] font-medium leading-[19px] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2";
 
 export function Footer() {
   return (
     <footer id="contact" className="mx-5 pb-10 pt-[115px] md:mx-8">
-      <Reveal className="flex flex-col items-center gap-9">
+      <div className="flex flex-col items-center gap-9">
         <h2 className="max-w-[1000px] text-balance text-center font-tight text-[clamp(56px,8.82vw,127px)] font-medium leading-none tracking-[-0.03em] text-ink">
           Don&rsquo;t be a stranger, say hi.
         </h2>
-        <ul className="flex max-w-[1000px] flex-wrap items-center justify-center gap-3">
-          {contacts.map((c) => (
-            <li key={c.label}>
-              <a
-                href={c.href}
-                className={pill}
-                {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              >
-                <ContactIcon paths={c.line} online={c.online} className="size-6" />
-                <span className={reveal}>
-                  <span className="min-w-0 overflow-hidden">
-                    <span className={revealText}>{c.label}</span>
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
+        <ul className="flex flex-wrap items-center justify-center gap-3">
+          {contacts
+            .filter((c) => c.cta)
+            .map((c, i) => (
+              <li key={c.label}>
+                <a
+                  href={c.href}
+                  className={`${buttonBase} ${
+                    i === 0
+                      ? "bg-ink text-white hover:bg-[#333]"
+                      : "border border-ink text-ink hover:bg-ink hover:text-white"
+                  }`}
+                  {...(c.external ? externalProps : {})}
+                >
+                  <ContactIcon paths={c.line} className="size-5" />
+                  {c.cta}
+                </a>
+              </li>
+            ))}
         </ul>
-      </Reveal>
-      <p className="mt-[120px] border-t border-ink/10 pt-8 text-center text-[16px] font-medium leading-[19px] text-muted">
-        &copy; 2026 {site.name}
-      </p>
+      </div>
+      <div className="mt-[120px] flex flex-col items-center gap-4 border-t border-ink/10 pt-6 md:flex-row md:justify-between">
+        <p className="text-[16px] font-medium leading-[19px] text-muted">&copy; 2026 {site.name}</p>
+        <ul className="flex items-center gap-2">
+          {contacts.map((c) => (
+              <li key={c.label}>
+                <a
+                  href={c.href}
+                  aria-label={c.label}
+                  title={c.label}
+                  className="grid size-11 place-items-center rounded-full text-ink/70 outline-none transition-colors duration-200 hover:text-ink focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-ink"
+                  {...(c.external ? externalProps : {})}
+                >
+                  <ContactIcon paths={c.line} className="size-6" />
+                </a>
+              </li>
+            ))}
+        </ul>
+      </div>
     </footer>
   );
 }

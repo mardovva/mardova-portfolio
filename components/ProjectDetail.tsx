@@ -1,10 +1,8 @@
 import Image from "next/image";
 import { LogoList } from "./LogoList";
 import { NextProject } from "./NextProject";
-import { PageEnter } from "./PageEnter";
 import { Reveal } from "./Reveal";
 import { OutcomeVideo } from "./OutcomeVideo";
-import { SplitChars } from "./SplitChars";
 import { projects, type Project } from "@/lib/content";
 
 const SOON = ["Coming soon."];
@@ -47,7 +45,7 @@ function TextSection({
 }) {
   return (
     <section className={`px-5 md:px-8 ${first ? "pt-20" : "pt-[70px]"}`}>
-      <Reveal className="mx-auto flex w-full max-w-[700px] flex-col gap-[42px]">
+      <div className="mx-auto flex w-full max-w-[700px] flex-col gap-[42px]">
         <h2 className={h4}>{title}</h2>
         <div className={body}>
           {paragraphs.map((p, i) => (
@@ -55,7 +53,7 @@ function TextSection({
           ))}
           {children}
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }
@@ -66,7 +64,6 @@ export function ProjectDetail({ project }: { project: Project }) {
 
   return (
     <div>
-      <PageEnter>
         <div className={column}>
           {/* Hero: title on the left, one-liner and details on the right */}
           <section className="mx-5 px-0 pb-16 md:px-8">
@@ -83,7 +80,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                       className="h-auto max-h-[clamp(64px,8vw,112px)] w-auto max-w-full object-contain object-left"
                     />
                   ) : (
-                    <SplitChars text={project.name} delay={0.1} stagger={0.03} />
+                    project.name
                   )}
                 </h1>
               </div>
@@ -115,7 +112,6 @@ export function ProjectDetail({ project }: { project: Project }) {
             className="object-cover"
           />
         </div>
-      </PageEnter>
 
       <div className={column}>
         <TextSection first title="The challenge" paragraphs={project.challenge ?? SOON} />
