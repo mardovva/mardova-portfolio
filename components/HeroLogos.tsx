@@ -11,8 +11,8 @@ const logos = [
   { name: "Gemini", src: "/images/logos/gemini.svg" },
   { name: "Figma", src: "/images/logos/figma.svg" },
   { name: "GitHub", src: "/images/logos/github.svg" },
-  { name: "Indonesian", src: "/images/logos/indonesian.svg" },
-  { name: "English", src: "/images/logos/english.svg" },
+  { name: "Indonesian", src: "/images/logos/indonesian.png" },
+  { name: "English", src: "/images/logos/english.png" },
 ] as const;
 
 export const LOGO_COUNT = logos.length;
