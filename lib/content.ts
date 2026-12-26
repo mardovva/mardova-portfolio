@@ -2,7 +2,9 @@ export const site = {
   name: "Mardova",
   email: "mardovacs@gmail.com",
   whatsappDisplay: "+62 813 2366 0796",
-  whatsappHref: "https://wa.me/6281323660796",
+  whatsappHref:
+    "https://wa.me/6281323660796?text=" +
+    encodeURIComponent("Hi Mardova,\n\nAbout me:\n- Name:\n- Email:\n- Based in:\n\nWhat I want to is:\n\n__\nThanks!"),
   emailHref: "mailto:mardovacs@gmail.com",
   linkedinHref: "https://www.linkedin.com/in/mardova",
   githubHref: "https://github.com/mardovva",
